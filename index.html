@@ -13,8 +13,8 @@
   --field:#FFFFFF; --fieldline:#B9C5BE;
   --ok:#2E7A47; --okbg:#E3F2E8; --bad:#B3261E; --badbg:#FBE7E5;
   --warn:#8A6400; --warnbg:#FDF3D7;
-  --w2:#1E6E8C; --w3:#6A4AA5; --w4:#A9680C; --w5:#B23452; --w6:#1F7A4D; --w7:#3B4FA6; --w8:#B6552C;
-  --w2s:#DCEDF3; --w3s:#EAE3F5; --w4s:#F6EBD9; --w5s:#F6E0E5; --w6s:#DFF1E6; --w7s:#E2E5F5; --w8s:#F3E3D8;
+  --w2:#1E6E8C; --w3:#6A4AA5; --w4:#A9680C; --w5:#B23452; --w6:#1F7A4D; --w7:#3B4FA6; --w8:#B6552C; --w9:#5E7A12;
+  --w2s:#DCEDF3; --w3s:#EAE3F5; --w4s:#F6EBD9; --w5s:#F6E0E5; --w6s:#DFF1E6; --w7s:#E2E5F5; --w8s:#F3E3D8; --w9s:#ECF2DA;
   --shadow:0 1px 0 rgba(23,34,45,.06),0 8px 24px -12px rgba(23,34,45,.25);
   color-scheme:light;
   box-sizing:border-box;
@@ -26,8 +26,8 @@
     --field:#121A20; --fieldline:#3A4853;
     --ok:#6FCB8E; --okbg:#173325; --bad:#F08A80; --badbg:#3A1D1B;
     --warn:#E8C45C; --warnbg:#3A3015;
-    --w2:#5DB7D8; --w3:#AC90E4; --w4:#E4A64C; --w5:#EE7C95; --w6:#4FBE86; --w7:#9AA7EA; --w8:#E8926B;
-    --w2s:#16323D; --w3s:#2A2340; --w4s:#382A14; --w5s:#3B1C25; --w6s:#13301F; --w7s:#242B4A; --w8s:#3A2418;
+    --w2:#5DB7D8; --w3:#AC90E4; --w4:#E4A64C; --w5:#EE7C95; --w6:#4FBE86; --w7:#9AA7EA; --w8:#E8926B; --w9:#A9C65A;
+    --w2s:#16323D; --w3s:#2A2340; --w4s:#382A14; --w5s:#3B1C25; --w6s:#13301F; --w7s:#242B4A; --w8s:#3A2418; --w9s:#252F10;
     --shadow:0 1px 0 rgba(0,0,0,.3),0 10px 28px -14px rgba(0,0,0,.7);
     color-scheme:dark;
   }
@@ -37,8 +37,8 @@
   --field:#121A20; --fieldline:#3A4853;
   --ok:#6FCB8E; --okbg:#173325; --bad:#F08A80; --badbg:#3A1D1B;
   --warn:#E8C45C; --warnbg:#3A3015;
-  --w2:#5DB7D8; --w3:#AC90E4; --w4:#E4A64C; --w5:#EE7C95; --w6:#4FBE86; --w7:#9AA7EA; --w8:#E8926B;
-  --w2s:#16323D; --w3s:#2A2340; --w4s:#382A14; --w5s:#3B1C25; --w6s:#13301F; --w7s:#242B4A; --w8s:#3A2418;
+  --w2:#5DB7D8; --w3:#AC90E4; --w4:#E4A64C; --w5:#EE7C95; --w6:#4FBE86; --w7:#9AA7EA; --w8:#E8926B; --w9:#A9C65A;
+  --w2s:#16323D; --w3s:#2A2340; --w4s:#382A14; --w5s:#3B1C25; --w6s:#13301F; --w7s:#242B4A; --w8s:#3A2418; --w9s:#252F10;
   --shadow:0 1px 0 rgba(0,0,0,.3),0 10px 28px -14px rgba(0,0,0,.7);
   color-scheme:dark;
 }
@@ -210,6 +210,26 @@ table.ws td.fcell{padding:3px 8px}
 .steps.open{display:block}
 .fx{display:none;margin-top:12px;border:1.5px solid var(--wc);border-radius:8px;padding:10px 14px;font-size:.92rem;max-width:80ch;background:var(--field)}
 .fx.open{display:block}
+.tbls{display:none;margin-top:12px;border:1.5px solid var(--wc);border-radius:8px;padding:10px 12px;font-size:.9rem;background:var(--field)}
+.tbls.open{display:block}
+.apx-tabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}
+.apx-tabs button{font:inherit;font-size:.85rem;padding:5px 10px;border-radius:6px;border:1.5px solid var(--wc);background:transparent;color:var(--wc);cursor:pointer}
+.apx-tabs button[aria-pressed="true"]{background:var(--wc);color:var(--bg)}
+.apx-h{margin:2px 0 2px;font-weight:700;color:var(--wc)}
+.apx-f{margin:0 0 6px}
+.apx-tip{margin:0 0 6px;color:var(--muted);font-size:.82rem}
+.apx-wrap{max-height:430px;overflow:auto;border:1px solid var(--rule2);border-radius:6px;-webkit-overflow-scrolling:touch}
+table.apx{font-size:.8rem;min-width:0;font-variant-numeric:tabular-nums}
+table.apx th,table.apx td{padding:3px 7px;text-align:right;white-space:nowrap;border-bottom:1px solid var(--rule2);cursor:pointer}
+table.apx thead th{position:sticky;top:0;z-index:2;background:var(--wcs)}
+table.apx th:first-child,table.apx td:first-child{position:sticky;left:0;z-index:1;background:var(--wcs);text-align:left;font-weight:700}
+table.apx thead th:first-child{z-index:3}
+table.apx .hr td,table.apx td.hc,table.apx th.hc{background:color-mix(in srgb,var(--wc) 16%,transparent)}
+table.apx .hr td:first-child{background:color-mix(in srgb,var(--wc) 30%,var(--wcs))}
+table.apx td.hx{outline:2px solid var(--wc);outline-offset:-2px;font-weight:700;background:color-mix(in srgb,var(--wc) 28%,transparent)}
+.overview table.tvm td,.overview table.tvm th{font-size:.84rem}
+.overview table.tvm th{text-align:left}
+table.apx thead th.hc{background:color-mix(in srgb,var(--wc) 30%,var(--wcs))}
 .fx .ln{display:grid;grid-template-columns:minmax(150px,1fr) 2.2fr;gap:2px 14px;padding:4px 0;border-bottom:1px solid var(--rule2)}
 .fx .ln:last-child{border-bottom:0}
 .fx .ln b{font-weight:600;color:var(--wc)}
@@ -347,23 +367,27 @@ function mxParse(tk){
   return out.length>1?{t:'cat',c:out}:(out[0]||{t:'a',v:''});
 }
 /* single-letter variables in italics, as on the slides */
-const MX_VAR=/(^|[\s(\[+−×÷=,:$-])([SOCQPIBdcrfnyRK])(?=$|[\s)\]+−×÷=,;:%(₀-ₜ-])/g;
+const MX_VAR=/(^|[\s(\[+−×÷=,:$-])([SOCQPIBdcrfnyRKigAm])(?=$|[\s)\]+−×÷=,;:%(₀-ₜ-])/g;
 const mxIt = v => v.replace(MX_VAR,(m,a,b)=>a+'<i>'+b+'</i>').replace(MX_VAR,(m,a,b)=>a+'<i>'+b+'</i>').replace(/(^|[^A-Za-z])([SOCQ]{2})(?![A-Za-z])/g,'$1<i>$2</i>');
 const mxOneDiv = n => n && n.t==='mul' && n.c.filter(x=>x.op==='÷').length===1 && n.c[n.c.length-1].op==='÷';
 function mxR(n,bare){
   if(!n) return '';
   switch(n.t){
     case 'a': return mxIt(n.v);
-    case 'cat': { let h=''; n.c.forEach((x,k)=>{ if(k && !(x.t==='g' && n.c[k-1].t==='g')) h+=' '; h+=mxR(x); }); return h; }
+    case 'cat': { let h=''; n.c.forEach((x,k)=>{ if(k && !(x.t==='g' && n.c[k-1].t==='g')) h+=' ';
+      if(k && x.t==='g' && x.o==='['){ const bi=mxR(x.c); h+=/class="(fr|rt)/.test(bi)?mxPa(bi,'['):'['+bi+']'; }   // A [ … ]: keep the bracket
+      else h+=mxR(x); }); return h; }
     case 'g': {
       if(bare || mxOneDiv(n.c)) return mxR(n.c);
       const inner=mxR(n.c);
       return /class="(fr|rt)/.test(inner) ? mxPa(inner,n.o) : n.o+inner+(n.o==='('?')':']');
     }
-    case 'eq':  return n.c.map(x=>mxR(x)).join(' = ');
+    case 'eq':  return n.c.map(x=>{ if(x.t==='g' && x.o==='['){ const bi=mxR(x.c); return /class="(fr|rt)/.test(bi)?mxPa(bi,'['):'['+bi+']'; } return mxR(x); }).join(' = ');
     case 'add': return n.c.map((x,k)=>(k?' '+x.op+' ':'')+mxR(x.n)).join('');
     case 'sg':  return n.v+mxR(n.c);
-    case 'pw':  { const e=mxR(n.e,true), f=/class="fr"/.test(e); return '<span class="pw'+(f?' pwf':'')+'"><span class="pb">'+mxR(n.b)+'</span><span class="pe">'+(f?mxPa(e,'('):e)+'</span></span>'; }
+    case 'pw':  { const e=mxR(n.e,true), f=/class="fr"/.test(e), bi=n.b.t==='g'?mxR(n.b.c):'';
+      const bh=n.b.t==='g' ? (/class="(fr|rt)/.test(bi)?mxPa(bi,n.b.o):n.b.o+bi+(n.b.o==='('?')':']')) : mxR(n.b);
+      return '<span class="pw'+(f?' pwf':'')+'"><span class="pb">'+bh+'</span><span class="pe">'+(f?mxPa(e,'('):e)+'</span></span>'; }
     case 'rt':  return mxRt(mxR(n.c,true),n.idx);
     case 'mul': {
       const c=n.c;
@@ -404,11 +428,12 @@ function mathify(line){
 }
 
 const calc = lines => '<div class="calc">' + lines.map(l=>`<div>${mathify(l)}</div>`).join('') + '</div>';
+const tl = vals => tb(vals.map((v,k)=>k?('Time='+k):'Today<br>Time=0'), [vals]);
 const L = (a,b) => `<div class="ln"><b>${a}</b><span>${b}</span></div>`;
 const M = ['Jan','Feb','Mar','Apr','May','Jun'];
 const monthFields = (vals, u, extra) => vals.map((v,i)=>Object.assign({l:M[i], a:v, u:u||'$'}, extra||{}));
 
-const WEEK_NUMS=[2,3,4,5,6,7,8];
+const WEEK_NUMS=[2,3,4,5,6,7,8,9];
 const WEEKS = {
   2:{name:'Week 2', topic:'Financial statements and cash flow', mod:'Module 2'},
   3:{name:'Week 3', topic:'Ratio analysis', mod:'Module 3'},
@@ -416,13 +441,15 @@ const WEEKS = {
   5:{name:'Week 5', topic:'Cash budget, pro forma and RNF', mod:'Module 5'},
   6:{name:'Week 6', topic:'Working capital financing and interest rates', mod:'Module 6'},
   7:{name:'Week 7', topic:'Cash, receivables and inventory management', mod:'Module 7'},
-  8:{name:'Week 8', topic:'Sources of short-term financing', mod:'Module 8'}
+  8:{name:'Week 8', topic:'Sources of short-term financing', mod:'Module 8'},
+  9:{name:'Week 9', topic:'Time value of money', mod:'Module 9', tables:true}
 };
 const TESTS = {
   1:{name:'Test 1 Reviewer', weeks:[2,3,4,5]},
-  2:{name:'Test 2 Reviewer', weeks:[6,7,8]}
+  2:{name:'Test 2 Reviewer', weeks:[6,7,8]},
+  3:{name:'Test 3 Reviewer', weeks:[9]}
 };
-const testOf = w => TESTS[1].weeks.includes(w) ? 1 : 2;
+const testOf = w => +(Object.keys(TESTS).find(k=>TESTS[k].weeks.includes(w)) || 1);
 const OVERVIEWS = {
   2:`<p class="ov-h">Module 2 (Chapter 2): Review of Accounting</p>
 <p>As discussed last module, the discipline of accounting and economics underpin the field of finance. Accordingly, we will review some basic fundamental accounting concepts in this chapter i.e., financial statement (income statement, balance sheet and cash flow).</p>`,
@@ -443,7 +470,19 @@ const OVERVIEWS = {
 <p>Module 7 focuses on current asset management and we will take a deep dive into the strategies employed by financial manager to manage cash, marketable securities, accounts receivable, and inventory.</p>`,
   8:`<p class="ov-h">Module 8 (Chapter 8): Sources of Short Term Financing</p>
 <p>This module continues to build on the concept from Module 6, Working capital and financing decision.</p>
-<p>In Module 8, we will take a deep dive into the various avenues through which financial managers seek out different sources of short-term financing. We will explore trade credit, bank credit, commercial papers, bankers acceptances, and the use of collateral (such as accounts receivable and inventory).</p>`
+<p>In Module 8, we will take a deep dive into the various avenues through which financial managers seek out different sources of short-term financing. We will explore trade credit, bank credit, commercial papers, bankers acceptances, and the use of collateral (such as accounts receivable and inventory).</p>`,
+  9:`<p class="ov-h">Module 9 (Chapter 9): Time Value of Money</p>
+<p>The key foundation tool of financial management is the ability to understand and calculate the time value of money. This Module 9 underpins our Module 10 and topics in ACCT 334 as well (if you are electing to take that course).</p>
+<p>For most if not all of you, this module represents a review of your Math of Finance course. The time value of money allows us to properly value cash flows that occur at different point in time. Therefore, it is essential that you take full delivery of the concepts presented in this module.</p>
+<p>Financial calculators are optional, but if you do choose to use one (such as BA II Plus and HP 10) you can follow the textbook in Chapters 9 and 10. Please peruse APPENDIX E in the text book to familiarize yourself with basic instructions for commonly used financial calculations.</p>
+<p class="ov-note"><b>Mandatory:</b> on tests, students must use the Table or Formula method. On Test 3, you need to demonstrate your reasoning using one of these two methods. Every question below has a <b>Show tables</b> button with Appendix A to D.</p>
+<p class="ov-h">Which table to use</p>
+${tb(['TVM tool','Future value table','Present value table'],[
+ ['Single amount','Find the future amount, know the present value<br><b>A: Future Value of $1</b><br>'+mathify('FV = PV ( 1 + i )^n'),'Find the present amount, know the future value<br><b>B: Present Value of $1</b><br>'+mathify('PV = FV [ 1 ÷ ( 1 + i )^n ]')],
+ ['Annuity','Find the future amount, know the periodic payments<br><b>C: Future Value of an Annuity of $1</b><br>'+mathify('FV<sub>A</sub> = A [ ( ( 1 + i )^n − 1 ) ÷ i ]'),'Find the present amount, know the periodic payments<br><b>D: Present Value of an Annuity of $1</b><br>'+mathify('PV<sub>A</sub> = A [ ( 1 − 1 ÷ ( 1 + i )^n ) ÷ i ]')],
+ ['Annuity payment','Find the periodic payments, know the future value<br><b>C</b>: A = FV ÷ FVA factor','Find the periodic payments, know the present value<br><b>D</b>: A = PV ÷ PVA factor'],
+ ['Yields','Find the yield, know the present and future value<br><b>A</b>: FV ÷ PV = FV factor','Find the yield, know the present value and the payments<br><b>D</b>: PV ÷ A = PVA factor'],
+ ['Compounding over additional periods','Could be any: n = years × periods per year, i = annual rate ÷ periods per year','Could be any']]).replace('<table>','<table class="tvm">')}`
 };
 
 /* ---------- shared data blocks ---------- */
@@ -1382,7 +1421,214 @@ const P = [
    s:L('Calculation','[4% \u00f7 96%] \u00d7 [365 \u00f7 (45 \u2212 19)] = 0.041667 \u00d7 14.0385 = 0.5849 = 58.49%')},
   {q:'d. 3/13, net 130.', gq:calc(['K<sub>DIS</sub> = d% ÷ ( 100% − d% ) × 365 ÷ ( f(date) − d(date) ) = __% ÷ ( 100% − __% ) × 365 ÷ ( ___ − ___ ) = 0.____ = {{f0}}']), f:[{l:'Cost of lost discount',a:9.65,u:'%',tol:.15}],
    s:L('Calculation','[3% \u00f7 97%] \u00d7 [365 \u00f7 (130 \u2212 13)] = 0.030928 \u00d7 3.1197 = 0.0965 = 9.65%')}
+ ]},
+/* ===================== WEEK 9: Time value of money (Test 3) ===================== */
+{id:'tvm-q1', w:9, tbl:'A', t:'ICQ #1: Future value of a single amount', src:'ICQ Module 9, Question 1',
+ g:`<p><b>Situation:</b> We invest $1,000 today at 9% for 5 years. The future value would be:</p>` + tl(['−$1,000','0','0','0','0','+$?']),
+ parts:[
+  {q:'Table method: Textbook Appendix A, Future Value of $1', gq:calc(['Take the FV factor, and multiply by the Present Value (PV):','FV factor × PV = {{f0}} × $1,000 = {{f1}}']),
+   f:[{l:'FV factor (n = 5, i = 9%)',a:1.539,u:'f'},{l:'Future value (table)',a:1539,u:'$'}],
+   s:L('Which table','Single amount, find the future amount → Appendix A, Future Value of $1')+L('Look-up','Row n = 5, column 9% → 1.539')+L('Calculation','1.539 × $1,000 = $1,539.00')},
+  {q:'Formula method', gq:calc(['FV = PV ( 1 + i )^n = $1,000 ( 1.___ )^__ = {{f0}} = rounded to $_________']),
+   f:[{l:'Future value (formula)',a:1538.62,u:'$',tol:.6}],
+   s:L('Formula','FV = PV ( 1 + i )^n')+L('Calculation','FV = $1,000 ( 1.09 )^5 = $1,538.62 ≈ $1,539')+'<p class="note">Table and formula answers differ by a few cents because the table factor is rounded to 3 decimals. Either method is accepted on the test.</p>'}
+ ]},
+{id:'tvm-q2', w:9, tbl:'C', t:'ICQ #2: Future value of an annuity', src:'ICQ Module 9, Question 2',
+ g:`<p><b>Situation:</b> What will be the future value of $1,000 to be received at the end of each year for 4 years given a 10% interest rate?</p>` + tl(['0','+$1,000','+$1,000','+$1,000','+$1,000 → FV<sub>A</sub> = $?']),
+ parts:[
+  {q:'Table method: Textbook Appendix C, Future Value of an Annuity', gq:calc(['Take the FVA factor, and multiply by the equal Periodic Payments:','FVA factor × A = {{f0}} × $1,000 = {{f1}}']),
+   f:[{l:'FVA factor (n = 4, i = 10%)',a:4.641,u:'f'},{l:'Future value of the annuity (table)',a:4641,u:'$'}],
+   s:L('Which table','Annuity (equal payments), find the future amount → Appendix C')+L('Look-up','Row n = 4, column 10% → 4.641')+L('Calculation','4.641 × $1,000 = $4,641')},
+  {q:'Formula method', gq:calc(['FV<sub>A</sub> = A [ ( ( 1 + i )^n − 1 ) ÷ i ] = $1,000 [ ( ( 1.___ )^__ − 1 ) ÷ 0.___ ] = {{f0}}']),
+   f:[{l:'Future value of the annuity (formula)',a:4641,u:'$'}],
+   s:L('Formula','FV<sub>A</sub> = A [ ( ( 1 + i )^n − 1 ) ÷ i ]')+L('Calculation','$1,000 [ ( ( 1.10 )^4 − 1 ) ÷ 0.10 ] = $1,000 × 4.641 = $4,641')}
+ ]},
+{id:'tvm-q3', w:9, tbl:'B', t:'ICQ #3: Present value of a single amount', src:'ICQ Module 9, Question 3',
+ g:`<p><b>Situation:</b> If we wanted an investment to grow to $1,464.10 in 4 years invested at a rate of 10%, the amount we would need to invest today is:</p>` + tl(['−$?','0','0','0','+$1,464.10']),
+ parts:[
+  {q:'Table method: Textbook Appendix B, Present Value of $1', gq:calc(['Take the PV factor, and multiply by the Future Value (FV):','PV factor × FV = {{f0}} × $1,464.10 = $______ = rounded to {{f1}}']),
+   f:[{l:'PV factor (n = 4, i = 10%)',a:0.683,u:'f'},{l:'Present value (table, rounded)',a:1000,u:'$'}],
+   s:L('Which table','Single amount, find the present amount → Appendix B, Present Value of $1')+L('Look-up','Row n = 4, column 10% → 0.683')+L('Calculation','0.683 × $1,464.10 = $999.98 ≈ $1,000')},
+  {q:'Formula method', gq:calc(['PV = FV [ 1 ÷ ( 1 + i )^n ] = FV ( 1 + i )^−n = $1,464.10 [ 1 ÷ ( 1.___ )^__ ] = {{f0}}']),
+   f:[{l:'Present value (formula)',a:1000,u:'$'}],
+   s:L('Formula','PV = FV [ 1 ÷ ( 1 + i )^n ] = FV ( 1 + i )^−n')+L('Calculation','$1,464.10 [ 1 ÷ ( 1.10 )^4 ] = $1,464.10 ÷ 1.4641 = $1,000')}
+ ]},
+{id:'tvm-q4', w:9, tbl:'D', t:'ICQ #4: Present value of an annuity', src:'ICQ Module 9, Question 4',
+ g:`<p><b>Situation:</b> An investment pays $1,000 at the end of each year for 4 years at a discount (interest) rate of 10%. The present value of this annuity would be:</p>` + tl(['−$? = PV<sub>A</sub>','+$1,000','+$1,000','+$1,000','+$1,000']),
+ parts:[
+  {q:'Table method: Textbook Appendix D, Present Value of an Annuity', gq:calc(['Take the PVA factor, and multiply by the equal Periodic Payments:','PVA factor × A = {{f0}} × $1,000 = {{f1}}']),
+   f:[{l:'PVA factor (n = 4, i = 10%)',a:3.170,u:'f'},{l:'Present value of the annuity (table)',a:3170,u:'$'}],
+   s:L('Which table','Annuity (equal payments), find the present amount → Appendix D')+L('Look-up','Row n = 4, column 10% → 3.170')+L('Calculation','3.170 × $1,000 = $3,170')},
+  {q:'Formula method', gq:calc(['PV<sub>A</sub> = A [ ( 1 − 1 ÷ ( 1 + i )^n ) ÷ i ] = A [ ( 1 − ( 1 + i )^−n ) ÷ i ]','PV<sub>A</sub> = 1,000 [ ( 1 − 1 ÷ ( 1.___ )^__ ) ÷ 0.___ ] = $______ = rounded to {{f0}}']),
+   f:[{l:'Present value of the annuity (formula)',a:3169.87,u:'$',tol:.6}],
+   s:L('Formula','PV<sub>A</sub> = A [ ( 1 − 1 ÷ ( 1 + i )^n ) ÷ i ]')+L('Calculation','1,000 [ ( 1 − 1 ÷ ( 1.10 )^4 ) ÷ 0.10 ] = $3,169.87 ≈ $3,170')}
+ ]},
+{id:'tvm-q5', w:9, tbl:'C', t:'ICQ #5: Annuity needed to reach a future value (sinking fund)', src:'ICQ Module 9, Question 5',
+ g:`<p><b>Situation:</b> Assuming we wish to accumulate $100,000 after 10 years at a 6% interest rate, how much do we need to invest at the end of each of the ten periods?</p>` + tb(['Today<br>Time=0','Time=1','Time=2','Time=3','Years 4–9','Time=10'],[['PV = $0','−$?','−$?','−$?','−$? …','−$? → FV = $100,000']]) +
+  `<p class="note">FVA factor × Annuity amount = FV, so Annuity amount = FV ÷ FVA factor.</p>`,
+ parts:[
+  {q:'Table method: Textbook Appendix C, Future Value of an Annuity', gq:calc(['Take the desired future dollar amount (FV) and divide by the FVA factor:','$_________ ÷ {{f0}} = $___________ = rounded to {{f1}}']),
+   f:[{l:'FVA factor (n = 10, i = 6%)',a:13.181,u:'f'},{l:'Annual deposit (table, rounded)',a:7587,u:'$'}],
+   s:L('Which table','Annuity, find the periodic payment when FV is known → Appendix C')+L('Look-up','Row n = 10, column 6% → 13.181')+L('Calculation','$100,000 ÷ 13.181 = $7,586.68 ≈ $7,587')},
+  {q:'Formula method', gq:calc(['A = FV<sub>A</sub> [ i ÷ ( ( 1 + i )^n − 1 ) ]','A = $100,000 [ 0.___ ÷ ( ( 1.___ )^___ − 1 ) ] = $__________ = rounded to {{f0}}']),
+   f:[{l:'Annual deposit (formula, rounded)',a:7587,u:'$'}],
+   s:L('Formula','A = FV<sub>A</sub> [ i ÷ ( ( 1 + i )^n − 1 ) ]')+L('Calculation','$100,000 [ 0.06 ÷ ( ( 1.06 )^10 − 1 ) ] = $7,586.80 ≈ $7,587')}
+ ]},
+{id:'tvm-q6', w:9, tbl:'D', t:'ICQ #6: Annuity a present value will support (capital recovery)', src:'ICQ Module 9, Question 6',
+ g:`<p><b>Situation:</b> Assuming we receive a gift of $10,000 today to invest for 4 years at a 6% interest rate, how much can we withdraw at the end of each of the four periods?</p>` + tl(['PV = +$10,000','−$?','−$?','−$?','−$? → FV = $0']) +
+  `<p class="note">PVA factor × Annuity amount = PV, so Annuity amount = PV ÷ PVA factor.</p>`,
+ parts:[
+  {q:'Table method: Textbook Appendix D, Present Value of an Annuity', gq:calc(['Take the desired present dollar amount (PV) and divide by the PVA factor:','$_______ ÷ {{f0}} = {{f1}}']),
+   f:[{l:'PVA factor (n = 4, i = 6%)',a:3.465,u:'f'},{l:'Annual withdrawal (table)',a:2886,u:'$'}],
+   s:L('Which table','Annuity, find the periodic payment when PV is known → Appendix D')+L('Look-up','Row n = 4, column 6% → 3.465')+L('Calculation','$10,000 ÷ 3.465 = $2,886')},
+  {q:'Formula method', gq:calc(['A = PV<sub>A</sub> [ i ÷ ( 1 − 1 ÷ ( 1 + i )^n ) ] = PV<sub>A</sub> [ i ÷ ( 1 − ( 1 + i )^−n ) ]','A = $10,000 [ 0.___ ÷ ( 1 − 1 ÷ ( 1.___ )^__ ) ] = $___________ rounded to {{f0}}']),
+   f:[{l:'Annual withdrawal (formula, rounded)',a:2886,u:'$'}],
+   s:L('Formula','A = PV<sub>A</sub> [ i ÷ ( 1 − 1 ÷ ( 1 + i )^n ) ]')+L('Calculation','$10,000 [ 0.06 ÷ ( 1 − 1 ÷ ( 1.06 )^4 ) ] = $2,885.91 ≈ $2,886')+
+    '<p>Proof: the withdrawals use up the $10,000 exactly.</p>'+tb(['Year','Beginning balance','Interest (6%)','Withdrawal','Ending balance'],[['1','$10,000.00','+ $600.00','− $2,885.91','$7,714.09'],['2','7,714.09','+ 462.85','− 2,885.91','5,291.03'],['3','5,291.03','+ 317.46','− 2,885.91','2,722.58'],['4','2,722.58','+ 163.35','− 2,885.91','0.00']])}
+ ]},
+{id:'tvm-q7', w:9, tbl:'A', t:'ICQ #7: Yield on a single amount', src:'ICQ Module 9, Question 7',
+ g:`<p><b>Situation:</b> A $1,000 investment will grow to $1,464.10 after 4 years. What is the interest rate or yield on the investment? (“i” is the interest rate or yield on the investment.)</p><p class="note">This should remind you of ICQ #3: same cash flows, now i is the unknown.</p>`,
+ parts:[
+  {q:'Table method: Textbook Appendix A, Future Value of $1', gq:calc(['Step 1: calculate the Future Value factor, the ratio of Future Value to Present Value (FV divided by PV)','FV ÷ PV = FV factor single amount','$________ ÷ $________ = {{f0}} rounded to three decimal places','Step 2: on the “Period = 4” row, find this FV factor (or as close to it as you can find) in Appendix A, Future Value of $1.','Step 3: when you find the FV factor, look at the Percentage at the top of the column: that is the yield or interest rate.','The top of the column is {{f1}}; therefore, that is the yield on this investment.']),
+   f:[{l:'FV factor (FV ÷ PV)',a:1.464,u:'f'},{l:'Yield (table)',a:10,u:'%',tol:.01}],
+   s:L('Step 1','$1,464.10 ÷ $1,000.00 = 1.464')+L('Step 2','Appendix A, row n = 4: 1.464 is in the 10% column')+L('Step 3','Yield = 10%')},
+  {q:'Formula method', gq:calc(['i = ( FV ÷ PV )^( 1 ÷ n ) − 1','i = ( $________ ÷ $________ )^( 1 ÷ ___ ) − 1 = 0.____ or {{f0}}']),
+   f:[{l:'Yield (formula)',a:10,u:'%',tol:.05}],
+   s:L('Formula','i = ( FV ÷ PV )^( 1 ÷ n ) − 1')+L('Calculation','i = ( $1,464.10 ÷ $1,000.00 )^( 1 ÷ 4 ) − 1 = 1.4641^0.25 − 1 = 0.10 = 10%')+'<p class="note">Calculator: 1464.10 ÷ 1000 = then y<sup>x</sup> then ( 1 ÷ 4 ) then = then − 1.</p>'}
+ ]},
+{id:'tvm-q8', w:9, tbl:'D', t:'ICQ #8: Yield on an annuity', src:'ICQ Module 9, Question 8',
+ g:`<p><b>Situation:</b> A $10,000 investment made today will pay out $2,885.91 each year for 4 years at the end of each year. What is the yield on the investment? (“i” is the interest rate or yield on the investment.)</p><p class="note">This should remind you of ICQ #6: same cash flows, now i is the unknown.</p>`,
+ parts:[
+  {q:'Table method: Textbook Appendix D, Present Value of an Annuity', gq:calc(['Step 1: calculate the Present Value of an Annuity factor, the ratio of Present Value to the equal Periodic Payment each year (PV divided by Payment)','PV ÷ Payment = PV of an Annuity factor','$________ ÷ $________ = {{f0}} rounded to three decimal places','Step 2: on the “Period = 4” row, find this PVA factor (or as close to it as you can find) in Appendix D, Present Value of an Annuity of $1.','Step 3: when you find the PVA factor, look at the Percentage at the top of the column: that is the yield or interest rate.','The top of the column is {{f1}}; therefore, that is the yield on this investment.']),
+   f:[{l:'PVA factor (PV ÷ Payment)',a:3.465,u:'f'},{l:'Yield (table)',a:6,u:'%',tol:.01}],
+   s:L('Step 1','$10,000.00 ÷ $2,885.91 = 3.465')+L('Step 2','Appendix D, row n = 4: 3.465 is in the 6% column')+L('Step 3','Yield = 6%')},
+  {q:'Formula method', gq:calc(['PV<sub>A</sub> = A [ ( 1 − 1 ÷ ( 1 + i )^n ) ÷ i ]','PV<sub>A</sub> ÷ A = [ ( 1 − 1 ÷ ( 1 + i )^n ) ÷ i ]','➔ use trial and error to obtain “i”:','_______ = [ ( 1 − 1 ÷ ( 1 + i )^4 ) ÷ i ]  ➔  i = 0.____ or {{f0}}']),
+   f:[{l:'Yield (formula, trial and error)',a:6,u:'%',tol:.05}],
+   s:L('Formula','PV<sub>A</sub> ÷ A = [ ( 1 − 1 ÷ ( 1 + i )^n ) ÷ i ]')+L('Try i = 6%','[ ( 1 − 1 ÷ ( 1.06 )^4 ) ÷ 0.06 ] = 3.465')+L('Compare','PV ÷ A = $10,000 ÷ $2,885.91 = 3.465 ✓')+L('Answer','i = 0.06 = 6%')+'<p class="note">There is no rearranged formula for i in an annuity: try a rate, compare the factor, adjust. A higher rate gives a smaller PVA factor.</p>'}
+ ]},
+{id:'tvm-q9', w:9, tbl:'A', t:'ICQ #9: Compounding semi-annually (future value)', src:'ICQ Module 9, Question 9',
+ g:`<p><b>Compounding over additional periods of time, Case 1: Compounded Semi-Annually.</b> Find the future value of <b>a single $1,000</b> investment after <b>five years</b> at <b>8% annual interest, compounded semi-annually</b>.</p>`,
+ parts:[
+  {q:'Step 1: Find “n” and “i”', gq:calc(['n = number of time periods = __ years × __ periods per year = {{f0}}','i = interest rate per time period = Annual rate ÷ periods per year = ___% ÷ ___ = {{f1}} per period']),
+   f:[{l:'n (number of periods)',a:10,tol:.01},{l:'i (rate per period)',a:4,u:'%',tol:.01}],
+   s:L('n','5 years × 2 periods per year = 10 periods')+L('i','8% ÷ 2 = 4% per period')},
+  {q:'Step 2 if using the Table Method: Textbook Appendix A, Future Value of $1', gq:calc(['Take the FV factor, and multiply by the Present Value (PV):','FV factor × PV = {{f0}} × $1,000 = {{f1}}']),
+   f:[{l:'FV factor (n = 10, i = 4%)',a:1.480,u:'f'},{l:'Future value (table)',a:1480,u:'$'}],
+   s:L('Look-up','Appendix A, row n = 10, column 4% → 1.480')+L('Calculation','1.480 × $1,000 = $1,480')},
+  {q:'Step 2 if using the Formula Method', gq:calc(['FV = PV × ( 1 + i )^n; Where n = ____ and i = ____% (from Step 1)','FV = $1,000 × ( 1.____ )^____ = $__________ = rounded to {{f0}}']),
+   f:[{l:'Future value (formula, rounded)',a:1480,u:'$'}],
+   s:L('Calculation','FV = $1,000 × ( 1.04 )^10 = $1,480.24 ≈ $1,480')+'<p class="note">Use the per-period rate and the number of periods, never the annual rate with the number of years.</p>'}
+ ]},
+{id:'tvm-q10', w:9, tbl:'D', t:'ICQ #10: Compounding quarterly (present value of an annuity)', src:'ICQ Module 9, Question 10',
+ g:`<p><b>Compounding over additional periods of time, Case 2: Compounded Quarterly.</b> Find the present value of <b>20 quarterly payments</b> (meaning: 4 payments / year) of <b>$2,000</b> each to be received over the next <b>five years</b> at <b>8% annual interest</b>.</p>`,
+ parts:[
+  {q:'Step 1: Find “n” and “i”', gq:calc(['n = number of time periods = __ years × __ periods per year = {{f0}}','i = interest rate per time period = Annual rate ÷ periods per year = ___% ÷ ___ = {{f1}} per period']),
+   f:[{l:'n (number of periods)',a:20,tol:.01},{l:'i (rate per period)',a:2,u:'%',tol:.01}],
+   s:L('n','5 years × 4 periods per year = 20 periods')+L('i','8% ÷ 4 = 2% per period')},
+  {q:'Step 2 if using the Table Method: Textbook Appendix D, Present Value of an Annuity', gq:calc(['Take the PVA factor, and multiply by the equal Periodic Payments:','PVA factor × A = {{f0}} × $2,000 = {{f1}}']),
+   f:[{l:'PVA factor (n = 20, i = 2%)',a:16.351,u:'f'},{l:'Present value (table)',a:32702,u:'$'}],
+   s:L('Look-up','Appendix D, row n = 20, column 2% → 16.351')+L('Calculation','16.351 × $2,000 = $32,702')},
+  {q:'Step 2 if using the Formula Method', gq:calc(['PV<sub>A</sub> = A [ ( 1 − 1 ÷ ( 1 + i )^n ) ÷ i ]; Where n = ____ and i = ____% (from Step 1)','PV<sub>A</sub> = $2,000 [ ( 1 − 1 ÷ ( 1.02 )^20 ) ÷ 0.02 ] = $____________ = rounded to {{f0}}']),
+   f:[{l:'Present value (formula, rounded)',a:32703,u:'$'}],
+   s:L('Calculation','$2,000 [ ( 1 − 1 ÷ ( 1.02 )^20 ) ÷ 0.02 ] = $32,702.87 ≈ $32,703')}
+ ]},
+{id:'tvm-q11', w:9, tbl:'B', t:'ICQ #11: Patterns of payment, Case 1 (uneven cash flows)', src:'ICQ Module 9, Question 11',
+ g:`<p><b>Patterns of Payment, Case 1:</b> Assume a contract involving payments of different amounts each year for a three-year period.</p>` + tb(['n','Payment'],[['1','$1,000'],['2','2,000'],['3','3,000']]) +
+  `<p>To determine the present value, each payment is discounted to the present and then totalled. Assuming an 8% interest rate. Below is a timeline view of what we want to calculate:</p>` + tl(['?','1,000','2,000','3,000']),
+ parts:[
+  {q:'Table method: Textbook Appendix B, Present Value of $1. Multiply each payment by the relevant PV factor for each year:',
+   gq:wst(['n','Payment','×',mathify('PV Factor = 1 ÷ ( 1 + i )^n'),'=','Present Value “PV”'],[
+     ['1','$1,000','×','{{f0}}','=','{{f3}}'],
+     ['2','2,000','×','{{f1}}','=','{{f4}}'],
+     ['3','3,000','×','{{f2}}','=','{{f5}}'],
+     ['','','','PV at time = 0','','{{f6}}']],[3]) + '<p class="note">The formula method is in the column header for “PV Factor”, which is simply a direct calculation of the PV factor.</p>',
+   f:[{l:'PV factor, year 1',a:0.926,u:'f'},{l:'PV factor, year 2',a:0.857,u:'f'},{l:'PV factor, year 3',a:0.794,u:'f'},{l:'PV of year 1 payment',a:926,u:'$'},{l:'PV of year 2 payment',a:1714,u:'$'},{l:'PV of year 3 payment',a:2382,u:'$'},{l:'PV at time = 0',a:5022,u:'$'}],
+   s:L('Look-up','Appendix B, 8% column: n = 1 → 0.926, n = 2 → 0.857, n = 3 → 0.794')+L('Year 1','$1,000 × 0.926 = $926')+L('Year 2','2,000 × 0.857 = 1,714')+L('Year 3','3,000 × 0.794 = 2,382')+L('Total','926 + 1,714 + 2,382 = $5,022')}
+ ]},
+{id:'tvm-q12', w:9, tbl:'D', t:'ICQ #12: Patterns of payment, Case 2 (deferred annuity)', src:'ICQ Module 9, Question 12',
+ g:`<p><b>Patterns of Payment, Case 2: Continuation of Case 1 (Question #11).</b> A more complicated problem is when situations include a combination of single amounts and an annuity. When an annuity is paid at some time in the future, it is referred to as a <b>deferred annuity</b>. Case 2 introduces such a deferred annuity at the end of years 4 through 8. Assuming an 8% interest rate. Consider the following schedule of payments:</p>` +
+  tb(['n','Payment'],[['1','$1,000'],['2','2,000'],['3','3,000'],['4','1,000'],['5','1,000'],['6','1,000'],['7','1,000'],['8','1,000']]) +
+  `<p><b>Part One: Individual Cash Flows in years 1, 2 and 3.</b> In Case 1, we determined the PV of the year 1, 2 and 3 Cash Flow was $5,022.</p>`,
+ parts:[
+  {q:'Part Two, Steps 1–2: Calculate the Present Value of the Annuity (PVA) at the end of year 3. Table method: Appendix D, Present Value of an Annuity',
+   gq:calc(['Take the PVA factor, and multiply by the dollar value of the equal Periodic Payments:','{{f0}} × $1,000 = {{f1}}','Formula method:','PV<sub>A</sub> = A [ ( 1 − 1 ÷ ( 1 + i )^n ) ÷ i ] = 1,000 [ ( 1 − 1 ÷ ( 1.080 )^5 ) ÷ 0.08 ] = $______ = rounded to $____']),
+   f:[{l:'PVA factor (n = 5, i = 8%)',a:3.993,u:'f'},{l:'PVA at time = 3',a:3993,u:'$'}],
+   s:L('Why n = 5','Payments in years 4, 5, 6, 7 and 8 are five equal payments. Valued with Appendix D, they land one period before the first payment: at time = 3.')+L('Table','3.993 × $1,000 = $3,993')+L('Formula','1,000 [ ( 1 − 1 ÷ ( 1.08 )^5 ) ÷ 0.08 ] = $3,992.71 ≈ $3,993')},
+  {q:'Part Two, Steps 3–4: Calculate the Present Value at time = 0 of the single amount at time = 3. Table method: Appendix B, Present Value of $1',
+   gq:calc(['Take the PV factor, and multiply by the amount at time = 3:','{{f0}} × $3,993 = $__________ = rounded to {{f1}}','Formula method:','PV = FV [ 1 ÷ ( 1 + i )^n ] = FV ( 1 + i )^−n = $3,993 [ 1 ÷ ( 1.08 )^3 ] = $______ = rounded to $____']),
+   tbl:'B',
+   f:[{l:'PV factor (n = 3, i = 8%)',a:0.794,u:'f'},{l:'PV at time = 0 of the deferred annuity',a:3170,u:'$'}],
+   s:L('Table','0.794 × $3,993 = $3,170.44 ≈ $3,170')+L('Formula','$3,993 [ 1 ÷ ( 1.08 )^3 ] = $3,169.77 ≈ $3,170')},
+  {q:'Part Three: Add both Present Value amounts together',
+   gq:wst(['',''],[['Present Value of years 1, 2 and 3 Cash Flows (Case 1)','$____'],['Present Value of years 4, 5, 6, 7 and 8 Cash Flows','+ $____'],['Present Value of all Cash Flows','{{f0}}']],[2]),
+   f:[{l:'Present value of all cash flows',a:8192,u:'$'}],
+   s:L('Total','$5,022 + $3,170 = $8,192')+'<p class="note">Two-step discounting for a deferred annuity: Appendix D brings the annuity back to time = 3, then Appendix B brings that single amount back 3 more years to time = 0.</p>'}
+ ]},
+{id:'tvm-q13', w:9, t:'ICQ #13: Perpetuities', src:'ICQ Module 9, Question 13',
+ g:`<p>Consider the following Perpetuities. A perpetuity is an annuity or a series of payments that has no end date and seemingly goes on forever (payments at end of period).</p>`,
+ parts:[
+  {q:'(a) Equal Payments (forever): Assuming the receipt of $100 payment a year forever with an annual interest rate of 5 percent, the present value is:',
+   gq:calc(['PV = A ÷ i = $____ ÷ 0.____ = {{f0}}']),
+   f:[{l:'PV of the perpetuity',a:2000,u:'$'}],
+   s:L('Formula','PV = A ÷ i')+L('Where','A = the amount of the perpetuity, i = interest rate')+L('Calculation','$100 ÷ 0.05 = $2,000')},
+  {q:'(b) Growing Payments (forever): Assuming the receipt of a first payment of $100, growing at 3 percent annually forever and with an annual interest rate of 5 percent, the present value is:',
+   gq:calc(['PV = A<sub>1</sub> ÷ ( i − g ) = $____ ÷ ( 0.____ − 0.____ ) = {{f0}}']),
+   f:[{l:'PV of the growing perpetuity',a:5000,u:'$'}],
+   s:L('Formula','PV = A<sub>1</sub> ÷ ( i − g )')+L('Where','A<sub>1</sub> = payment in period 1, g = growth rate')+L('Calculation','$100 ÷ ( 0.05 − 0.03 ) = $100 ÷ 0.02 = $5,000')},
+  {q:'(c) Growing Payments (with End Date): Assuming the receipt of a first payment of $100, growing at 3 percent annually for 10 years and with an annual interest rate of 5 percent, the present value is:',
+   gq:calc(['PV = A<sub>1</sub> ÷ ( i − g ) × [ 1 − ( ( 1 + g ) ÷ ( 1 + i ) )^n ]','PV = $____ ÷ ( 0.____ − 0.____ ) × [ 1 − ( 1.____ ÷ 1.____ )^___ ] = {{f0}}']) + '<p class="note">Note: don’t forget the exponent “n” inside the [square bracket].</p>',
+   f:[{l:'PV of the growing annuity',a:874.76,u:'$',tol:.5}],
+   s:L('Formula','PV = A<sub>1</sub> ÷ ( i − g ) × [ 1 − ( ( 1 + g ) ÷ ( 1 + i ) )^n ]')+L('Calculation','$100 ÷ 0.02 × [ 1 − ( 1.03 ÷ 1.05 )^10 ] = $5,000 × [ 1 − 0.825048 ] = $5,000 × 0.174952 = $874.76')+'<p class="note">The same $100 growing at 3% is worth $5,000 if it lasts forever, and $874.76 if it stops after 10 years.</p>'}
+ ]},
+{id:'tvm-quiz-fv4400', w:9, tbl:'A', t:'$4,400 invested for three years at 9%', src:'Connect quiz, Module 9',
+ g:`<p>You invest $4,400 for three years at 9 percent. Use Appendix A.</p>` + tl(['−$4,400','$?','$?','$?']),
+ parts:[
+  {q:'a. What is the value of your investment after one year?', gq:calc(['FV = PV × FV factor (n = 1, 9%) = $4,400 × ____ = {{f0}}']), f:[{l:'Value of investment after one year',a:4796,u:'$'}],
+   s:L('Calculation','$4,400 × 1.090 = $4,796.00')},
+  {q:'b. What is the value of your investment after two years? Round your answer to 2 decimal places.', gq:calc(['FV = PV × FV factor (n = 2, 9%) = $4,400 × ____ = {{f0}}']), f:[{l:'Value of investment after two years',a:5227.20,u:'$',tol:.5}],
+   s:L('Calculation','$4,400 × 1.188 = $5,227.20')+'<p class="note">Formula: $4,400 ( 1.09 )^2 = $5,227.64. Connect builds its answer from the 3-decimal table factor.</p>'},
+  {q:'c. What is the value of your investment after three years? Round your answer to 2 decimal places.', gq:calc(['FV = PV × FV factor (n = 3, 9%) = $4,400 × ____ = {{f0}}']), f:[{l:'Value of investment after three years',a:5698,u:'$',tol:.2}],
+   s:L('Calculation','$4,400 × 1.295 = $5,698.00')},
+  {q:'d. What is the future value of $4,400 in 3 years at 9 percent interest? Round your final answer to nearest whole dollar.', gq:calc(['FV = $4,400 × ____ = {{f0}}']), f:[{l:'Future value',a:5698,u:'$',tol:.5}],
+   s:L('Calculation','Same question as c, asked as “future value”: $4,400 × 1.295 = $5,698')}
+ ]},
+{id:'tvm-quiz-pv8000', w:9, tbl:'B', t:'$8,000 received in three years, discounted at 8%', src:'Connect quiz, Module 9',
+ g:`<p>You will receive $8,000 three years from now. The discount rate is 8 percent. Use Appendix B.</p>` + tl(['$?','$?','$?','+$8,000']) +
+  `<p class="note">Count the periods between the date you are valuing at and the date the $8,000 arrives.</p>`,
+ parts:[
+  {q:'a. What is the value of your investment two years from now? Round your answer to 2 decimal places.', gq:calc(['Periods before the $8,000 arrives = 3 − 2 = ___','PV = FV × PV factor (n = ___, 8%) = $8,000 × ____ = {{f0}}']), f:[{l:'Value two years from now',a:7408,u:'$',tol:.7}],
+   s:L('Periods','Two years from now is 1 year before the payment, so n = 1')+L('Calculation','$8,000 × 0.926 = $7,408.00')},
+  {q:'b. What is the value of your investment one year from now? Round your answer to 2 decimal places.', gq:calc(['PV = FV × PV factor (n = ___, 8%) = $8,000 × ____ = {{f0}}']), f:[{l:'Value one year from now',a:6856,u:'$',tol:3}],
+   s:L('Periods','One year from now is 2 years before the payment, so n = 2')+L('Calculation','$8,000 × 0.857 = $6,856.00')+'<p class="note">Formula: $8,000 ÷ ( 1.08 )^2 = $6,858.71.</p>'},
+  {q:'c. What is the value of your investment today? Round your answer to 2 decimal places.', gq:calc(['PV = FV × PV factor (n = ___, 8%) = $8,000 × ____ = {{f0}}']), f:[{l:'Value today',a:6352,u:'$',tol:1.5}],
+   s:L('Periods','Today is 3 years before the payment, so n = 3')+L('Calculation','$8,000 × 0.794 = $6,352.00')+'<p class="note">Formula: $8,000 ÷ ( 1.08 )^3 = $6,350.66.</p>'}
+ ]},
+{id:'tvm-quiz-fva9200', w:9, tbl:'C', t:'$9,200 invested per period: future value of an annuity', src:'Connect quiz, Module 9',
+ g:`<p>If you invest $9,200 per period for the following number of periods, how much would you have received at the end? Use Appendix C. Round “Factor” to 3 decimal places. Round the final answers to the nearest whole dollar.</p>`,
+ parts:[
+  {q:'a. 8 years at 7 percent', gq:calc(['FV<sub>A</sub> = A × FVA factor = $9,200 × ______ = {{f0}}']), f:[{l:'Future value',a:94392,u:'$'}],
+   s:L('Look-up','Appendix C, row n = 8, column 7% → 10.260')+L('Calculation','$9,200 × 10.260 = $94,392')},
+  {q:'b. 18 years at 12 percent', gq:calc(['FV<sub>A</sub> = A × FVA factor = $9,200 × ______ = {{f0}}']), f:[{l:'Future value',a:512900,u:'$'}],
+   s:L('Look-up','Appendix C, row n = 18, column 12% → 55.750')+L('Calculation','$9,200 × 55.750 = $512,900')},
+  {q:'c. 13 periods at 14 percent', gq:calc(['FV<sub>A</sub> = A × FVA factor = $9,200 × ______ = {{f0}}']), f:[{l:'Future value',a:295219,u:'$'}],
+   s:L('Look-up','Appendix C, row n = 13, column 14% → 32.089')+L('Calculation','$9,200 × 32.089 = $295,218.80 ≈ $295,219')}
+ ]},
+{id:'tvm-quiz-champlain', w:9, tbl:'A', t:'Lake Champlain: land proceeds funding a 20-year annuity', src:'Connect quiz, Module 9',
+ g:`<p>Lake Champlain, an archaeology professor, invests $90,000 in a parcel of land that is expected to increase in value by 15 percent per year for the next five years. He will take the proceeds and provide himself with a 20-year annuity.</p><p>Assuming a 13 percent interest rate, how much the payments will be for the annuity? Use Appendix A and Appendix D. Round “PV Factor” to 3 decimal places. Round the final answer to the nearest dollar amount.</p>`,
+ parts:[
+  {q:'Step 1: value of the land after five years (Appendix A)', gq:calc(['FV = PV × FV factor (n = 5, 15%) = $90,000 × ______ = {{f0}}']), f:[{l:'Proceeds from the land in year 5',a:180990,u:'$'}],
+   s:L('Look-up','Appendix A, row n = 5, column 15% → 2.011')+L('Calculation','$90,000 × 2.011 = $180,990')},
+  {q:'Step 2: annuity those proceeds will support for 20 years at 13% (Appendix D)', tbl:'D', gq:calc(['A = PV<sub>A</sub> ÷ PVA factor (n = 20, 13%) = $________ ÷ ______ = {{f0}}']), f:[{l:'Annuity value',a:25764,u:'$'}],
+   s:L('Look-up','Appendix D, row n = 20, column 13% → 7.025')+L('Calculation','$180,990 ÷ 7.025 = $25,763.70 ≈ $25,764')+'<p class="note">The proceeds in year 5 become the present value of the annuity: one step’s answer is the next step’s input.</p>'}
+ ]},
+{id:'tvm-quiz-foresight', w:9, tbl:'B', t:'John Foresight: rate of return needed for education savings', src:'Connect quiz, Module 9',
+ g:`<p>John Foresight has just invested $9,360 for his son (age one). The money will be used for his son’s education 19 years from now. He calculates that he will need $40,345 for his son’s education by the time the boy goes to school.</p><p>What rate of return will Mr. Foresight need to achieve this goal? Use Appendix B. Round “PV Factor” to 3 decimal places. Round the final answer to the whole number.</p>`,
+ parts:[
+  {q:'Rate of return', gq:calc(['PV factor = PV ÷ FV = $_______ ÷ $________ = {{f0}}','Appendix B, “Period = 19” row: the column with this factor is {{f1}}']),
+   f:[{l:'PV factor (PV ÷ FV)',a:0.232,u:'f'},{l:'Rate of return',a:8,u:'%',tol:.5}],
+   s:L('Step 1','$9,360 ÷ $40,345 = 0.232')+L('Step 2','Appendix B, row n = 19: 0.232 is in the 8% column')+L('Check (formula)','i = ( $40,345 ÷ $9,360 )^( 1 ÷ 19 ) − 1 = 0.0799 ≈ 8%')+'<p class="note">Appendix B works here because PV ÷ FV is a PV factor. Appendix A works too: FV ÷ PV = 4.310, closest to 4.316 in the 8% column on row 19.</p>'}
  ]}
+
 ];
 
 /* ---------- formula sheet ---------- */
@@ -1480,7 +1726,22 @@ const FX = {
  compbal_rate:['Annual interest rate on a compensating balance loan (R_COMP)','R_COMP = I ÷ ( P − B ) × 365 ÷ d<br>R_COMP = I ÷ ( 1 − c ) × 1 ÷ 100 × 365 ÷ d<br>where B = compensating balance in $, c = compensating balance as a decimal'],
  discloan_rate:['Annual interest rate on a discounted loan (R_DIS)','R_DIS = I ÷ ( P − I ) × 365 ÷ d<br>where I = interest in $, P = principal, d = days'],
  commitfee:['Annual commitment fee (line of credit)','Annual commitment fee = Commitment fee % × Amount of the line of credit'],
- bankeff:['Effective annual rate on interest-bearing financing','R_EFF = ( 1 + I ÷ P )^( 365 ÷ d ) − 1<br>where I = interest in $, P = principal, d = days']
+ bankeff:['Effective annual rate on interest-bearing financing','R_EFF = ( 1 + I ÷ P )^( 365 ÷ d ) − 1<br>where I = interest in $, P = principal, d = days'],
+ tvm_fv:['Future value of a single amount (Appendix A)','FV = PV ( 1 + i )^n<br>FV = FV factor × PV (table method)'],
+ tvm_pv:['Present value of a single amount (Appendix B)','PV = FV [ 1 ÷ ( 1 + i )^n ] = FV ( 1 + i )^−n<br>PV = PV factor × FV (table method)'],
+ tvm_fva:['Future value of an annuity (Appendix C)','FV<sub>A</sub> = A [ ( ( 1 + i )^n − 1 ) ÷ i ]<br>FV<sub>A</sub> = FVA factor × A (table method)'],
+ tvm_pva:['Present value of an annuity (Appendix D)','PV<sub>A</sub> = A [ ( 1 − 1 ÷ ( 1 + i )^n ) ÷ i ] = A [ ( 1 − ( 1 + i )^−n ) ÷ i ]<br>PV<sub>A</sub> = PVA factor × A (table method)'],
+ tvm_a_fva:['Annuity that grows to a future value (sinking fund)','A = FV<sub>A</sub> [ i ÷ ( ( 1 + i )^n − 1 ) ]<br>A = FV ÷ FVA factor (table method, Appendix C)'],
+ tvm_a_pva:['Annuity a present value will support (capital recovery)','A = PV<sub>A</sub> [ i ÷ ( 1 − 1 ÷ ( 1 + i )^n ) ]<br>A = PV ÷ PVA factor (table method, Appendix D)'],
+ tvm_yield_fv:['Yield on a single amount','i = ( FV ÷ PV )^( 1 ÷ n ) − 1<br>FV factor = FV ÷ PV; table method: find it on row n of Appendix A and read the % at the top of the column'],
+ tvm_yield_pva:['Yield on an annuity','PVA factor = PV ÷ A; table method: find it on row n of Appendix D and read the % at the top of the column<br>PV<sub>A</sub> ÷ A = [ ( 1 − 1 ÷ ( 1 + i )^n ) ÷ i ]; formula method: trial and error on i'],
+ tvm_periods:['Compounding more than once a year','n = number of years × compounding periods per year<br>i = quoted annual rate ÷ compounding periods per year'],
+ tvm_ear:['Effective annual interest rate','Effective annual rate = ( 1 + i ÷ m )^m − 1<br>where i = nominal (quoted) annual rate, m = compounding periods per year'],
+ tvm_uneven:['Uneven payments (patterns of payment)','PV = Σ ( Payment × PV factor ), where PV factor = 1 ÷ ( 1 + i )^n'],
+ tvm_deferred:['Deferred annuity (two steps)','Step 1: PV<sub>A</sub> of the annuity, valued one period before its first payment (Appendix D)<br>Step 2: discount that single amount back to time 0 (Appendix B)'],
+ tvm_perp:['Perpetuity (equal payments)','PV = A ÷ i<br>where A = the amount of the perpetuity, i = interest rate'],
+ tvm_gperp:['Growing perpetuity','PV = A<sub>1</sub> ÷ ( i − g )<br>where A<sub>1</sub> = payment in period 1, g = growth rate in the payment'],
+ tvm_gann:['Growing annuity (with end date)','PV = A<sub>1</sub> ÷ ( i − g ) × [ 1 − ( ( 1 + g ) ÷ ( 1 + i ) )^n ]<br>where n = time limit when payments stop']
 };
 const FXMAP = {
  'kramer-val':[['eac','eps'],['dps','payout','pe','dy']],
@@ -1561,7 +1822,25 @@ const FXMAP = {
  'tbill182':[['discyield_f']],
  'bankloan5200':[['bankrate'],['bankeff']],
  'knowitall':[['discloan_rate']],
- 'discountlist':[['kdis'],['kdis'],['kdis'],['kdis']]
+ 'discountlist':[['kdis'],['kdis'],['kdis'],['kdis']],
+ 'tvm-q1':[['tvm_fv'],['tvm_fv']],
+ 'tvm-q2':[['tvm_fva'],['tvm_fva']],
+ 'tvm-q3':[['tvm_pv'],['tvm_pv']],
+ 'tvm-q4':[['tvm_pva'],['tvm_pva']],
+ 'tvm-q5':[['tvm_a_fva'],['tvm_a_fva']],
+ 'tvm-q6':[['tvm_a_pva'],['tvm_a_pva']],
+ 'tvm-q7':[['tvm_yield_fv'],['tvm_yield_fv']],
+ 'tvm-q8':[['tvm_yield_pva'],['tvm_yield_pva']],
+ 'tvm-q9':[['tvm_periods','tvm_ear'],['tvm_fv'],['tvm_fv']],
+ 'tvm-q10':[['tvm_periods'],['tvm_pva'],['tvm_pva']],
+ 'tvm-q11':[['tvm_uneven','tvm_pv']],
+ 'tvm-q12':[['tvm_deferred','tvm_pva'],['tvm_deferred','tvm_pv'],['tvm_uneven']],
+ 'tvm-q13':[['tvm_perp'],['tvm_gperp'],['tvm_gann']],
+ 'tvm-quiz-fv4400':[['tvm_fv'],['tvm_fv'],['tvm_fv'],['tvm_fv']],
+ 'tvm-quiz-pv8000':[['tvm_pv'],['tvm_pv'],['tvm_pv']],
+ 'tvm-quiz-fva9200':[['tvm_fva'],['tvm_fva'],['tvm_fva']],
+ 'tvm-quiz-champlain':[['tvm_fv'],['tvm_a_pva']],
+ 'tvm-quiz-foresight':[['tvm_yield_fv','tvm_pv']]
 };
 const fxHTML = (p,pi) => ((FXMAP[p.id]||[])[pi]||[]).map(k=>L(FX[k][0],FX[k][1])).join('');
 
@@ -1571,7 +1850,7 @@ let store = {};
 try{ store = JSON.parse(localStorage.getItem(KEY)||'{}') || {}; }catch(e){ store = {}; }
 const setSync = t => { const el=document.getElementById('sync'); if(el) el.textContent=t; };
 const save = ()=>{ try{ localStorage.setItem(KEY, JSON.stringify(store)); }catch(e){} };
-const st = { mode:'week', week:2, test:1, idx:{2:0,3:0,4:0,5:0,6:0,7:0,8:0}, mixWeeks:new Set(WEEK_NUMS), mixOrder:[], mixPos:0, flagOnly:false };
+const st = { mode:'week', week:2, test:1, idx:{2:0,3:0,4:0,5:0,6:0,7:0,8:0,9:0}, mixWeeks:new Set(WEEK_NUMS), mixOrder:[], mixPos:0, flagOnly:false };
 const isFlagged = p => !!(store._flags && store._flags[p.id]);
 const flagCount = () => P.filter(isFlagged).length;
 const getNote = p => (store._notes && store._notes[p.id]) || '';
@@ -1606,6 +1885,7 @@ function defTol(f){
     case 'days': return .6;
     case 'units': return .5;
     case 'orders': return .5;
+    case 'f': return .0015;
     default: return Math.max(.01, a*.005);
   }
 }
@@ -1620,7 +1900,7 @@ function isRight(f, raw){
 const fmt = f => {
   if(f.choice) return f.a;
   const a=f.a, abs=Math.abs(a);
-  let s = abs>=1000 ? abs.toLocaleString('en-US',{maximumFractionDigits:0}) : String(+abs.toFixed(2));
+  let s = f.u==='f' ? abs.toFixed(3) : (abs>=1000 ? abs.toLocaleString('en-US',{maximumFractionDigits:0}) : String(+abs.toFixed(2)));
   if(f.u==='$'||f.u==='$M') s='$'+s;
   if(f.u==='$M') s+=' million';
   if(f.u==='%') s+='%';
@@ -1633,6 +1913,29 @@ const fmt = f => {
 const pre = u => (u==='$'||u==='$M')?'$':'';
 const suf = u => ({'%':'%','x':'×','days':'days','units':'units','orders':'orders','$M':'M'})[u]||'';
 
+
+/* ---------- textbook Appendix A to D, computed and rounded to 3 decimals ---------- */
+const APPX = {
+  A:{t:'Appendix A: Future Value of $1', f:'FV = PV ( 1 + i )^n', fn:(i,n)=>Math.pow(1+i,n)},
+  B:{t:'Appendix B: Present Value of $1', f:'PV = FV [ 1 ÷ ( 1 + i )^n ]', fn:(i,n)=>Math.pow(1+i,-n)},
+  C:{t:'Appendix C: Future Value of an Annuity of $1', f:'FV<sub>A</sub> = A [ ( ( 1 + i )^n − 1 ) ÷ i ]', fn:(i,n)=>(Math.pow(1+i,n)-1)/i},
+  D:{t:'Appendix D: Present Value of an Annuity of $1', f:'PV<sub>A</sub> = A [ ( 1 − 1 ÷ ( 1 + i )^n ) ÷ i ]', fn:(i,n)=>(1-Math.pow(1+i,-n))/i}
+};
+const APPX_R=[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,20,25,30];
+const APPX_N=[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,25,30,40];
+const apxFmt = v => (Math.round(v*1000+1e-9)/1000).toLocaleString('en-US',{minimumFractionDigits:3,maximumFractionDigits:3});
+function apxHTML(k){
+  const d=APPX[k];
+  let h=`<p class="apx-h">${d.t}</p><p class="apx-f">${mathify(d.f)}</p><p class="apx-tip">Tap a factor to box its row and column. Read across the period row (n) and down the percent column (i).</p>`;
+  h+='<div class="apx-wrap"><table class="apx"><thead><tr><th>Period</th>'+APPX_R.map(r=>`<th>${r}%</th>`).join('')+'</tr></thead><tbody>';
+  h+=APPX_N.map(n=>`<tr><td>${n}</td>`+APPX_R.map(r=>`<td>${apxFmt(d.fn(r/100,n))}</td>`).join('')+'</tr>').join('');
+  return h+'</tbody></table></div>';
+}
+function tablesPanel(el,k){
+  el.innerHTML='<div class="apx-tabs" role="group" aria-label="Appendix table">'+Object.keys(APPX).map(x=>`<button type="button" data-apx="${x}" aria-pressed="${x===k}">${APPX[x].t.split(':')[0]}</button>`).join('')+'</div><div class="apx-body">'+apxHTML(k)+'</div>';
+  el.dataset.loaded=k;
+}
+
 /* ---------- rendering ---------- */
 const $ = s=>document.querySelector(s);
 const sheet=$('#sheet');
@@ -1642,7 +1945,7 @@ const wvar = w => `--wc:var(--w${w});--wcs:var(--w${w}s)`;
 function renderTestSeg(){
   $('#testseg').innerHTML = Object.keys(TESTS).map(n=>{
     const t=TESTS[n];
-    return `<button aria-pressed="${st.test===+n}" data-test="${n}">${t.name} <span style="opacity:.75;font-weight:500">(Wk ${t.weeks[0]}–${t.weeks[t.weeks.length-1]})</span></button>`;
+    return `<button aria-pressed="${st.test===+n}" data-test="${n}">${t.name} <span style="opacity:.75;font-weight:500">(Wk ${t.weeks.length>1?t.weeks[0]+'–'+t.weeks[t.weeks.length-1]:t.weeks[0]})</span></button>`;
   }).join('');
   $('#testseg').querySelectorAll('button').forEach(b=>b.onclick=()=>{
     const n=+b.dataset.test;
@@ -1745,8 +2048,8 @@ function problemHTML(p, ctx){
     h+=`<section class="part" data-p="${pi}"><p class="q">${p.parts.length>1?`<b class="pl">Part ${pi+1}</b>`:''}${pt.q}</p>
     ${pt.gq?`<div class="given partgiven">${injectFields(pt.gq,p,pi)}</div>`:''}
     <div class="fields">${pt.f.map((f,fi)=>used.has(pi+':'+fi)?'':fieldHTML(p,pi,fi,f)).join('')}</div>
-    <div class="acts"><button class="btn" data-check="${pi}">Check</button><button class="btn2" data-fx="${pi}" aria-expanded="false">Show formulas</button><button class="btn2" data-steps="${pi}" aria-expanded="false">Show steps</button><button class="btn2" data-reveal="${pi}">Reveal answers</button><button class="btn2" data-clear="${pi}">Clear</button></div>
-    <div class="fx" id="fx-${p.id}-${pi}">${fxHTML(p,pi)}</div><div class="steps" id="steps-${p.id}-${pi}">${pt.s}</div></section>`;
+    <div class="acts"><button class="btn" data-check="${pi}">Check</button><button class="btn2" data-fx="${pi}" aria-expanded="false">Show formulas</button>${w.tables?`<button class="btn2" data-tbl="${pi}" aria-expanded="false">Show tables</button>`:''}<button class="btn2" data-steps="${pi}" aria-expanded="false">Show steps</button><button class="btn2" data-reveal="${pi}">Reveal answers</button><button class="btn2" data-clear="${pi}">Clear</button></div>
+    <div class="fx" id="fx-${p.id}-${pi}">${fxHTML(p,pi)}</div>${w.tables?`<div class="tbls" id="tb-${p.id}-${pi}" data-def="${pt.tbl||p.tbl||'A'}"></div>`:''}<div class="steps" id="steps-${p.id}-${pi}">${pt.s}</div></section>`;
   });
   h+='</div>';
   return h;
@@ -1812,7 +2115,7 @@ function setField(p,pi,fi,res,raw,shown){
 }
 
 function mathifyDom(p){
-  if(!TESTS[2].weeks.includes(p.w)) return;
+  if(testOf(p.w)<2) return;
   sheet.querySelectorAll('.fx .ln > b, .steps .ln > b').forEach(el=>{ el.innerHTML = mxPrep(el.innerHTML); });
   sheet.querySelectorAll('.fx .ln > span, .steps .ln > span, .steps .note, .given .note').forEach(el=>{
     if(el.querySelector('input,select,.mx')) return;
@@ -1896,6 +2199,22 @@ function wire(p){
     const el=document.getElementById(`fx-${p.id}-${b.dataset.fx}`);
     const open=el.classList.toggle('open'); b.textContent=open?'Hide formulas':'Show formulas'; b.setAttribute('aria-expanded',open);
   });
+  sheet.querySelectorAll('[data-tbl]').forEach(b=>b.onclick=()=>{
+    const el=document.getElementById(`tb-${p.id}-${b.dataset.tbl}`);
+    if(!el.dataset.loaded) tablesPanel(el, el.dataset.def);
+    const open=el.classList.toggle('open'); b.textContent=open?'Hide tables':'Show tables'; b.setAttribute('aria-expanded',open);
+  });
+  sheet.querySelectorAll('.tbls').forEach(el=>el.addEventListener('click',e=>{
+    const tab=e.target.closest('[data-apx]');
+    if(tab){ el.querySelectorAll('[data-apx]').forEach(x=>x.setAttribute('aria-pressed',x===tab)); el.querySelector('.apx-body').innerHTML=apxHTML(tab.dataset.apx); return; }
+    const td=e.target.closest('table.apx td'); if(!td) return;
+    const tbl=td.closest('table'), was=td.classList.contains('hx');
+    tbl.querySelectorAll('.hr,.hc,.hx').forEach(x=>x.classList.remove('hr','hc','hx'));
+    if(was) return;
+    const ci=td.cellIndex; if(ci===0){ td.parentElement.classList.add('hr'); return; }
+    td.parentElement.classList.add('hr'); td.classList.add('hx');
+    tbl.querySelectorAll('tr').forEach(tr=>{ const c=tr.children[ci]; if(c) c.classList.add('hc'); });
+  }));
   sheet.querySelectorAll('[data-steps]').forEach(b=>b.onclick=()=>{
     const el=document.getElementById(`steps-${p.id}-${b.dataset.steps}`);
     const open=el.classList.toggle('open'); b.textContent=open?'Hide steps':'Show steps'; b.setAttribute('aria-expanded',open);

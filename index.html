@@ -13,8 +13,8 @@
   --field:#FFFFFF; --fieldline:#B9C5BE;
   --ok:#2E7A47; --okbg:#E3F2E8; --bad:#B3261E; --badbg:#FBE7E5;
   --warn:#8A6400; --warnbg:#FDF3D7;
-  --w2:#1E6E8C; --w3:#6A4AA5; --w4:#A9680C; --w5:#B23452; --w6:#1F7A4D; --w7:#3B4FA6; --w8:#B6552C; --w9:#5E7A12;
-  --w2s:#DCEDF3; --w3s:#EAE3F5; --w4s:#F6EBD9; --w5s:#F6E0E5; --w6s:#DFF1E6; --w7s:#E2E5F5; --w8s:#F3E3D8; --w9s:#ECF2DA;
+  --w2:#1E6E8C; --w3:#6A4AA5; --w4:#A9680C; --w5:#B23452; --w6:#1F7A4D; --w7:#3B4FA6; --w8:#B6552C; --w9:#5E7A12; --w10:#4A5A6A;
+  --w2s:#DCEDF3; --w3s:#EAE3F5; --w4s:#F6EBD9; --w5s:#F6E0E5; --w6s:#DFF1E6; --w7s:#E2E5F5; --w8s:#F3E3D8; --w9s:#ECF2DA; --w10s:#E3E8ED;
   --shadow:0 1px 0 rgba(23,34,45,.06),0 8px 24px -12px rgba(23,34,45,.25);
   color-scheme:light;
   box-sizing:border-box;
@@ -26,8 +26,8 @@
     --field:#121A20; --fieldline:#3A4853;
     --ok:#6FCB8E; --okbg:#173325; --bad:#F08A80; --badbg:#3A1D1B;
     --warn:#E8C45C; --warnbg:#3A3015;
-    --w2:#5DB7D8; --w3:#AC90E4; --w4:#E4A64C; --w5:#EE7C95; --w6:#4FBE86; --w7:#9AA7EA; --w8:#E8926B; --w9:#A9C65A;
-    --w2s:#16323D; --w3s:#2A2340; --w4s:#382A14; --w5s:#3B1C25; --w6s:#13301F; --w7s:#242B4A; --w8s:#3A2418; --w9s:#252F10;
+    --w2:#5DB7D8; --w3:#AC90E4; --w4:#E4A64C; --w5:#EE7C95; --w6:#4FBE86; --w7:#9AA7EA; --w8:#E8926B; --w9:#A9C65A; --w10:#A9B8C8;
+    --w2s:#16323D; --w3s:#2A2340; --w4s:#382A14; --w5s:#3B1C25; --w6s:#13301F; --w7s:#242B4A; --w8s:#3A2418; --w9s:#252F10; --w10s:#232A31;
     --shadow:0 1px 0 rgba(0,0,0,.3),0 10px 28px -14px rgba(0,0,0,.7);
     color-scheme:dark;
   }
@@ -37,8 +37,8 @@
   --field:#121A20; --fieldline:#3A4853;
   --ok:#6FCB8E; --okbg:#173325; --bad:#F08A80; --badbg:#3A1D1B;
   --warn:#E8C45C; --warnbg:#3A3015;
-  --w2:#5DB7D8; --w3:#AC90E4; --w4:#E4A64C; --w5:#EE7C95; --w6:#4FBE86; --w7:#9AA7EA; --w8:#E8926B; --w9:#A9C65A;
-  --w2s:#16323D; --w3s:#2A2340; --w4s:#382A14; --w5s:#3B1C25; --w6s:#13301F; --w7s:#242B4A; --w8s:#3A2418; --w9s:#252F10;
+  --w2:#5DB7D8; --w3:#AC90E4; --w4:#E4A64C; --w5:#EE7C95; --w6:#4FBE86; --w7:#9AA7EA; --w8:#E8926B; --w9:#A9C65A; --w10:#A9B8C8;
+  --w2s:#16323D; --w3s:#2A2340; --w4s:#382A14; --w5s:#3B1C25; --w6s:#13301F; --w7s:#242B4A; --w8s:#3A2418; --w9s:#252F10; --w10s:#232A31;
   --shadow:0 1px 0 rgba(0,0,0,.3),0 10px 28px -14px rgba(0,0,0,.7);
   color-scheme:dark;
 }
@@ -152,6 +152,7 @@ input.scratch:not(:placeholder-shown){border-bottom-style:solid}
 table.ws td.fcell{padding:3px 8px}
 .fldin{display:inline-flex;flex-direction:column;vertical-align:middle;min-width:0;max-width:170px;text-align:left}
 .fldin .inp{min-width:86px}
+.bondc td.bx{white-space:nowrap;text-align:right;padding-right:2px}
 .fldin .inp input{padding:4px 7px}
 .fldin .inp select{padding:4px 7px;min-width:130px}
 .fldin .fb{font-size:.72rem;min-height:0;line-height:1.3;margin-top:2px;white-space:nowrap;text-align:right}
@@ -428,12 +429,26 @@ function mathify(line){
 }
 
 const calc = lines => '<div class="calc">' + lines.map(l=>`<div>${mathify(l)}</div>`).join('') + '</div>';
+const bondMoney = n => '$'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const bondCalc = (ann,N,n,iy,A,eff) => '<p class="note"><b>Calculation of the total present value (i.e. the price) of the bond</b></p><div class="bondc">' +
+  wst(['','Formula','','Factor','','Present value'],[
+    ['Present value of interest payments ('+ann+' annuity)','PV<sub>A</sub> = A × PV<sub>IFA</sub> ('+N+' = '+n+', %I/Y = '+iy+')','= $'+A+' ×','{{f0}}','=','{{f1}}'],
+    ['Present value of principal payment at maturity','PV = FV × PV<sub>IF</sub> ('+N+' = '+n+', %I/Y = '+iy+')','= $1,000 ×','{{f2}}','=','{{f3}}'],
+    ['<b>Total present value (i.e. the price) of the bond</b>','','','','','{{f4}}']],[2]).replace(/<td class="([^"]*)">= \$/g,'<td class="$1 bx">= $') + '</div>' +
+  (eff?'<p class="note">Total present value: effectively $________</p>':'') +
+  '<p class="note">Optional: using a Financial Calculator: PV = ? &nbsp; FV = $1,000 &nbsp; PMT = $'+A+' &nbsp; '+N+' = '+n+' &nbsp; %I/Y = '+iy+'% &nbsp; Compute: PV = $__________</p>';
+const bondF = (fa,pi,fp,pp,tot) => [{l:'PVIFA factor (Appendix D)',a:fa,u:'f'},{l:'PV of interest payments',a:pi,u:'$'},{l:'PVIF factor (Appendix B)',a:fp,u:'f'},{l:'PV of principal at maturity',a:pp,u:'$'},{l:'Price of the bond',a:tot,u:'$'}];
+const bondS = (A,N,n,iy,fa,pi,fp,pp,tot,calc) =>
+  L('Interest payments','Appendix D, '+N+' = '+n+', '+iy+'% → '+fa.toFixed(3)+'; $'+A+' × '+fa.toFixed(3)+' = '+bondMoney(pi)) +
+  L('Principal at maturity','Appendix B, '+N+' = '+n+', '+iy+'% → '+fp.toFixed(3)+'; $1,000 × '+fp.toFixed(3)+' = '+bondMoney(pp)) +
+  L('Price of the bond',bondMoney(pi)+' + '+bondMoney(pp)+' = '+bondMoney(tot)) +
+  L('Financial calculator','PV = '+bondMoney(calc)+' (no rounded factors)');
 const tl = vals => tb(vals.map((v,k)=>k?('Time='+k):'Today<br>Time=0'), [vals]);
 const L = (a,b) => `<div class="ln"><b>${a}</b><span>${b}</span></div>`;
 const M = ['Jan','Feb','Mar','Apr','May','Jun'];
 const monthFields = (vals, u, extra) => vals.map((v,i)=>Object.assign({l:M[i], a:v, u:u||'$'}, extra||{}));
 
-const WEEK_NUMS=[2,3,4,5,6,7,8,9];
+const WEEK_NUMS=[2,3,4,5,6,7,8,9,10];
 const WEEKS = {
   2:{name:'Week 2', topic:'Financial statements and cash flow', mod:'Module 2'},
   3:{name:'Week 3', topic:'Ratio analysis', mod:'Module 3'},
@@ -442,12 +457,13 @@ const WEEKS = {
   6:{name:'Week 6', topic:'Working capital financing and interest rates', mod:'Module 6'},
   7:{name:'Week 7', topic:'Cash, receivables and inventory management', mod:'Module 7'},
   8:{name:'Week 8', topic:'Sources of short-term financing', mod:'Module 8'},
-  9:{name:'Week 9', topic:'Time value of money', mod:'Module 9', tables:true}
+  9:{name:'Week 9', topic:'Time value of money', mod:'Module 9', tables:true},
+  10:{name:'Week 10', topic:'Bond valuation and rates of return', mod:'Module 10', tables:true}
 };
 const TESTS = {
   1:{name:'Test 1 Reviewer', weeks:[2,3,4,5]},
   2:{name:'Test 2 Reviewer', weeks:[6,7,8]},
-  3:{name:'Test 3 Reviewer', weeks:[9]}
+  3:{name:'Test 3 Reviewer', weeks:[9,10]}
 };
 const testOf = w => +(Object.keys(TESTS).find(k=>TESTS[k].weeks.includes(w)) || 1);
 const OVERVIEWS = {
@@ -482,7 +498,27 @@ ${tb(['TVM tool','Future value table','Present value table'],[
  ['Annuity','Find the future amount, know the periodic payments<br><b>C: Future Value of an Annuity of $1</b><br>'+mathify('FV<sub>A</sub> = A [ ( ( 1 + i )^n − 1 ) ÷ i ]'),'Find the present amount, know the periodic payments<br><b>D: Present Value of an Annuity of $1</b><br>'+mathify('PV<sub>A</sub> = A [ ( 1 − 1 ÷ ( 1 + i )^n ) ÷ i ]')],
  ['Annuity payment','Find the periodic payments, know the future value<br><b>C</b>: A = FV ÷ FVA factor','Find the periodic payments, know the present value<br><b>D</b>: A = PV ÷ PVA factor'],
  ['Yields','Find the yield, know the present and future value<br><b>A</b>: FV ÷ PV = FV factor','Find the yield, know the present value and the payments<br><b>D</b>: PV ÷ A = PVA factor'],
- ['Compounding over additional periods','Could be any: n = years × periods per year, i = annual rate ÷ periods per year','Could be any']]).replace('<table>','<table class="tvm">')}`
+ ['Compounding over additional periods','Could be any: n = years × periods per year, i = annual rate ÷ periods per year','Could be any']]).replace('<table>','<table class="tvm">')}`,
+  10:`<p class="ov-h">Module 10 (begin Chapter 10): Bond Valuation and Rates of Return</p>
+<p>In Module 10 we will apply the time value of money concept to valuing financial assets that are Long-term Interest-bearing Debt, such as bonds.</p>
+<p>Financial calculators are optional, but if you do choose to use one (such as BA II Plus and HP 10) you can follow the textbook in Chapters 9 and 10. Please peruse APPENDIX E in the text book to familiarize yourself with basic instructions for commonly used financial calculations.</p>
+<p class="ov-h">Learning outcomes</p>
+<ul>
+<li>LO-1: Describe the valuation of a financial asset as based on the present value of future cash flows</li>
+<li>LO-2: Propose that the required rate of return in valuing an asset is based on the risk involved</li>
+<li>LO-3: Assess the current value (price) of bonds, <s>preferred shares (perpetuals), and common shares</s> based on the future benefits (cash flows)</li>
+<li>LO-4: Evaluate the yields on financial claims based on the relationship between current price and future expected cash flows</li>
+<li><s>LO-5: Describe the use of a price-earnings ratio to determine value</s></li>
+</ul>
+<p class="ov-note">The struck-out learning outcomes will be examined in Module 11. In this module, we will cover the content from Chapter 10 (sections pertinent to Bonds).</p>
+<p class="ov-h">Module summary</p>
+<ul>
+<li>Valuation of financial assets (bonds, and also preferred stock and common stock) is determining the present value of future cash flows.</li>
+<li>The discount rate used in the valuation process is called the rate of return or yield to maturity.</li>
+<li>The required rate of return is composed of a real rate of return, an inflation premium, and a risk premium.</li>
+<li>The price, or current value, of a bond is equal to the present value of interest (or coupon) payments (I) over the life of the bond plus the present value of the principal payment (P) at maturity. The discount rate used is the yield to maturity (Y).</li>
+</ul>
+<p class="ov-note">Bond prices use Appendix D for the interest payments and Appendix B for the principal: every question below has a <b>Show tables</b> button.</p>`
 };
 
 /* ---------- shared data blocks ---------- */
@@ -1627,7 +1663,112 @@ const P = [
   {q:'Rate of return', gq:calc(['PV factor = PV ÷ FV = $_______ ÷ $________ = {{f0}}','Appendix B, “Period = 19” row: the column with this factor is {{f1}}']),
    f:[{l:'PV factor (PV ÷ FV)',a:0.232,u:'f'},{l:'Rate of return',a:8,u:'%',tol:.5}],
    s:L('Step 1','$9,360 ÷ $40,345 = 0.232')+L('Step 2','Appendix B, row n = 19: 0.232 is in the 8% column')+L('Check (formula)','i = ( $40,345 ÷ $9,360 )^( 1 ÷ 19 ) − 1 = 0.0799 ≈ 8%')+'<p class="note">Appendix B works here because PV ÷ FV is a PV factor. Appendix A works too: FV ÷ PV = 4.310, closest to 4.316 in the 8% column on row 19.</p>'}
+ ]},
+/* ===================== WEEK 10: Bond valuation and rates of return (Test 3) ===================== */
+{id:'bond-cashflows', w:10, t:'Understanding bond cash flows (Examples A and B)', src:'ICQ Module 10',
+ g:`<p>Fill in each side's cash flow: a cash outflow is negative (−), a cash inflow is positive (+). Write the “why” for each arrow in the middle column.</p>`,
+ parts:[
+  {q:'Example A: Consider a bond with $1,000 face or maturity value; 2 years to maturity (January 20X0 to January 20X2); interest payable annually, contract rate (“coupon rate”) = 10% and current market rates or yield = 10%.',
+   gq:wst(['Date','Bondholder (“Lender”)','“Direction” of money flow and WHY','Bond Issuer (“Borrower”)'],[
+     ['Jan. 1, 20X0','{{f0}}','______________','{{f1}}'],
+     ['June 30, 20X0','','n/a',''],
+     ['Jan. 1, 20X1','{{f2}}','______________','{{f3}}'],
+     ['June 30, 20X1','','n/a',''],
+     ['Jan. 1, 20X2','{{f4}}','______________','{{f5}}']]) +
+     '<p class="note">Bond issuer’s timeline, interest paid annually:</p>' + tb(['Time=0<br>Jan. 1, 20X0','June 30, 20X0','Time=1<br>Jan. 1, 20X1','June 30, 20X1','Time=2<br>Jan. 1, 20X2'],[['$________','0','$________','0','$________']]),
+   f:[{l:'Bondholder, Jan. 1, 20X0',a:-1000,u:'$'},{l:'Bond issuer, Jan. 1, 20X0',a:1000,u:'$'},{l:'Bondholder, Jan. 1, 20X1',a:100,u:'$'},{l:'Bond issuer, Jan. 1, 20X1',a:-100,u:'$'},{l:'Bondholder, Jan. 1, 20X2',a:1100,u:'$'},{l:'Bond issuer, Jan. 1, 20X2',a:-1100,u:'$'}],
+   s:L('Jan. 1, 20X0','Bondholder − $1,000 → Bondholder purchases bonds → Issuer + $1,000')+L('June 30, 20X0','n/a (interest is paid annually)')+L('Jan. 1, 20X1','Bondholder + $100 ← Bond Issuer pays interest ← Issuer − $100')+L('June 30, 20X1','n/a')+L('Jan. 1, 20X2','Bondholder + $1,100 ← Bond Issuer pays interest & re-pays the “maturity value” ← Issuer − $100 and − $1,000, total − $1,100')+
+     L('Interest','$1,000 × 10% = $100 a year, paid once a year, so June 30 has no cash flow')+L('Issuer timeline','+$1,000, 0, −$100, 0, −$1,100')},
+  {q:'Example B: Consider a bond with $1,000 face or maturity value; 20 years to maturity (January 20X0 to January 20X20); interest payable annually, contract rate (“coupon rate”) = 10% and current market rates or yield = 10%.',
+   gq:wst(['Date','Bondholder (“Lender”)','“Direction” of money flow and WHY','Bond Issuer (“Borrower”)'],[
+     ['Jan. 1, 20X0','{{f0}}','______________','{{f1}}'],
+     ['June 30, 20X0','','n/a',''],
+     ['Jan. 1, 20X1','{{f2}}','______________','{{f3}}'],
+     ['<b>Repeat 20 years in total</b>','','(1 year from 20X0 to 20X1, and 19 more years to come)',''],
+     ['Jan. 1, 20X20','{{f4}}','______________','{{f5}}']]) +
+     '<p class="note">Bond issuer’s timeline, interest paid annually:</p>' + tb(['Time=0<br>Jan. 1, 20X0','June 30, 20X0','Time=1<br>Jan. 1, 20X1','19 more years','Time=20<br>Jan. 1, 20X20'],[['$________','0','$________','…','$________']]),
+   f:[{l:'Bondholder, Jan. 1, 20X0',a:-1000,u:'$'},{l:'Bond issuer, Jan. 1, 20X0',a:1000,u:'$'},{l:'Bondholder, Jan. 1, 20X1',a:100,u:'$'},{l:'Bond issuer, Jan. 1, 20X1',a:-100,u:'$'},{l:'Bondholder, Jan. 1, 20X20',a:1100,u:'$'},{l:'Bond issuer, Jan. 1, 20X20',a:-1100,u:'$'}],
+   s:L('Same pattern, longer','Purchase at time 0 (bondholder − $1,000, issuer + $1,000), $100 interest each Jan. 1 for 20 years, and at time 20 the last $100 of interest plus the $1,000 maturity value: + $1,100 to the bondholder, − $1,100 for the issuer')+L('Issuer timeline','+$1,000, 0, −$100, … 19 more years …, −$1,100')}
+ ]},
+{id:'bond-pricing-basics', w:10, t:'Pricing of financial assets and of a one-year bond', src:'ICQ Module 10',
+ g:`<p><b>Pricing of Financial Assets.</b> Think about a Financial Institution (a “Borrower”): you talk to the Borrower and say “I have $1,000 to invest today”.</p>
+<p><i>The Borrower may say “We offer 4% on a one-year investment, which means we will give you $1,040 in one year: $1,000 maturity value plus $40 interest”</i></p>
+<p>You say “But... I’ve done my research and the market rate (or “yield”), on comparable investments such offered by other borrowers is 5%”.</p>
+<p><i>The Borrower may say “OK, then we will match that 5% rate, which means we will give you $1,050 in one year: $1,000 maturity value plus $50 interest”</i></p>
+<p>The relevant fact is: the <i>Borrower</i> can <b><i>immediately adjust its rate to match (up or down) the prevailing market rate (yield), on similar investments alternatives</i></b>.</p>`,
+ parts:[
+  {q:'The Borrower can only offer a FIXED cash flow of $1,040 in one year, and must match the 5% market rate. What investment will it accept today?',
+   gq:calc(['Cash Flow @ Time 0 = $1,040 ÷ 1.05 = {{f0}}','Conclusion: ______________________________']),
+   f:[{l:'Cash flow @ time 0',a:990.48,u:'$',tol:.01}],
+   s:L('Calculation','Cash Flow @ Time 0 = $1,040 ÷ ( 1.05 )^1 = $990.48')+L('Conclusion','If we know the future Cash Flow and the yield, and if these values are fixed, then we must “fit” the price of the initial investment. This is the way bonds are priced.')},
+  {q:'Pricing of Bonds: Consider a bond with $1,000 face or maturity value; 1 year to maturity (January 20X0 to January 20X1); interest payable annually, contract rate (“coupon rate”) = 10% and…',
+   gq:calc(['… the current market rates or yield = 10%:','Cash Flow @ Time 0 = $1,100 ÷ ( 1 + 0.___ ) = {{f0}}','… the current market rates or yield = 8%:','Cash Flow @ Time 0 = $1,100 ÷ ( 1 + 0.___ ) = {{f1}}','… the current market rates or yield = 12%:','Cash Flow @ Time 0 = $1,100 ÷ ( 1 + 0.___ ) = {{f2}}']),
+   f:[{l:'Price at a 10% yield',a:1000,u:'$',tol:.01},{l:'Price at an 8% yield',a:1018.52,u:'$',tol:.01},{l:'Price at a 12% yield',a:982.14,u:'$',tol:.01}],
+   s:L('Yield 10%','$1,100 ÷ ( 1.10 )^1 = $1,000.00: the bond pays the market rate, so investors pay face value')+L('Yield 8%','$1,100 ÷ ( 1.08 )^1 = $1,018.52: investors bid the price up until the return falls to the 8% market rate')+L('Yield 12%','$1,100 ÷ ( 1.12 )^1 = $982.14: sellers lower the price until the return rises to the 12% market rate')+'<p class="note">The bond’s cash flow ($1,100) is fixed, so only the price can move. Yield up, price down; yield down, price up.</p>'}
+ ]},
+{id:'bond-wildrose', w:10, tbl:'D', t:'Problem 1: Wild Rose Company bond prices', src:'ICQ Module 10, Problem 1',
+ g:`<p>The Wild Rose Company has $1,000 par value (maturity value) bonds outstanding at 9 percent interest. The bonds will mature in 20 years with annual payments.</p><p>Compute the current price of the bonds if the present yield to maturity is a. <b>6</b> percent; b. <b>8</b> percent; c. <b>12</b> percent. Professor added part d. What is the bond price at <b>9</b> percent?</p>` +
+  tb(['Relevant information','',''],[
+   ['<b>Market Rate or “Yield” (annual)</b>','{varies in a, b, c and d}','a) 6 percent<br>b) 8 percent<br>c) 12 percent<br>d) 9 percent'],
+   ['<b>Principal Amount</b>','','$1,000'],
+   ['<b>Contract rate of payment or “coupon” rate (annual)</b>','','9.0%'],
+   ['<b>Periodic Payment (annual annuity): “A”</b>','“A” = Principal × Contract Rate = $1,000 × 9.0% =','$90'],
+   ['<b>Number of periods: “n”</b>','n = 20 years × 1 period per year =','20 periods']]),
+ parts:[
+  {q:'a) 6 percent yield to maturity', gq:bondCalc('annual','n',20,6,90), f:bondF(11.470,1032.30,0.312,312,1344.30),
+   s:bondS(90,'n',20,6,11.470,1032.30,0.312,312,1344.30,1344.10)+'<p class="note">Yield (6%) below the coupon (9%): the bond sells above par, at a premium.</p>'},
+  {q:'b) 8 percent yield to maturity', gq:bondCalc('annual','n',20,8,90), f:bondF(9.818,883.62,0.215,215,1098.62),
+   s:bondS(90,'n',20,8,9.818,883.62,0.215,215,1098.62,1098.18)},
+  {q:'c) 12 percent yield to maturity', gq:bondCalc('annual','n',20,12,90), f:bondF(7.469,672.21,0.104,104,776.21),
+   s:bondS(90,'n',20,12,7.469,672.21,0.104,104,776.21,775.92)+'<p class="note">Yield (12%) above the coupon (9%): the bond sells below par, at a discount.</p>'},
+  {q:'d) 9 percent yield to maturity (Professor added)', gq:bondCalc('annual','n',20,9,90,true), f:bondF(9.129,821.61,0.178,178,999.61),
+   s:bondS(90,'n',20,9,9.129,821.61,0.178,178,999.61,1000.00)+'<p class="note">Yield equal to the coupon: the price is effectively $1,000, par value. The 39 cents is rounding in the 3-decimal table factors.</p>'}
+ ]},
+{id:'bond-appliedsoftware', w:10, tbl:'D', t:'Problem 5: Applied Software bond at different maturities', src:'ICQ Module 10, Problem 5',
+ g:`<p>Applied Software has a $1,000 par value bond outstanding that pays 12 percent interest with annual payments. The current yield to maturity on such bonds in the market is 7 percent.</p><p>Compute the price of the bonds for these maturity dates: a. <b>30</b> years; b. <b>15</b> years; c. <b>1</b> year.</p>` +
+  tb(['Relevant information','',''],[
+   ['<b>Market Rate or “Yield” (annual)</b>','','7.0%'],
+   ['<b>Principal Amount</b>','','$1,000'],
+   ['<b>Contract rate of payment or “coupon” rate (annual)</b>','','12.0%'],
+   ['<b>Periodic Payment (annual annuity): “A”</b>','“A” = Principal × Contract Rate = $1,000 × 12.0% =','$120'],
+   ['<b>Number of periods “n”</b>','n = {varies in a, b and c} × 1 period per year =','a) 30 periods<br>b) 15 periods<br>c) 1 period']]),
+ parts:[
+  {q:'a) 30 years to maturity', gq:bondCalc('annual','N',30,7,120), f:bondF(12.409,1489.08,0.131,131,1620.08),
+   s:bondS(120,'N',30,7,12.409,1489.08,0.131,131,1620.08,1620.45)},
+  {q:'b) 15 years to maturity', gq:bondCalc('annual','N',15,7,120), f:bondF(9.108,1092.96,0.362,362,1454.96),
+   s:bondS(120,'N',15,7,9.108,1092.96,0.362,362,1454.96,1455.40)},
+  {q:'c) 1 year to maturity', gq:bondCalc('annual','N',1,7,120), f:bondF(0.935,112.20,0.935,935,1047.20),
+   s:bondS(120,'N',1,7,0.935,112.20,0.935,935,1047.20,1046.73)+'<p class="note">With n = 1 the annuity factor and the single-amount factor are the same number (0.935), which is why the solution uses PV<sub>IFA</sub> on both rows. The premium shrinks as maturity gets closer: $1,620 at 30 years, $1,455 at 15 years, $1,047 at 1 year.</p>'}
+ ]},
+{id:'bond-sunfish', w:10, tbl:'D', t:'Problem 8: Sunfish bond with semi-annual interest', src:'ICQ Module 10, Problem 8',
+ g:`<p>A Sunfish bond is paying 10 percent interest for 20 years on a <b><i>semi</i>-annual</b> basis. Assume interest rates in the market (yield to maturity) decline from 12 percent to 8 percent:</p><p>a. What is the bond price at <b>12</b> percent? b. What is the bond price at <b>8</b> percent? Professor added part c. What is the bond price at <b>10</b> percent?</p>` +
+  tb(['Relevant information','',''],[
+   ['<b>Market Rate or “Yield” (annual)</b>','a) Annual rate 12.0% / 2 periods per year =<br>b) Annual rate 8.0% / 2 periods per year =<br>c) Annual rate 10.0% / 2 periods per year =','a) 6.0%<br>b) 4.0%<br>c) 5.0%'],
+   ['<b>Principal Amount</b>','(assumed)','$1,000'],
+   ['<b>Contract rate of payment or “coupon” rate (annual)</b>','','10.0%'],
+   ['<b>Periodic Payment (semi-annual annuity): “A”</b>','“A” = Principal × Contract Rate / 2 periods per year = $1,000 × 10.0% / 2 =','$50'],
+   ['<b>Number of periods “n”</b>','n = 20 years × 2 periods per year =','40 periods']]),
+ parts:[
+  {q:'a) 12 percent yield to maturity', gq:bondCalc('semi-annual','N',40,6,50), f:bondF(15.046,752.30,0.097,97,849.30),
+   s:bondS(50,'N',40,6,15.046,752.30,0.097,97,849.30,849.54)+'<p class="note">Semi-annual: use the 6-month rate (12% ÷ 2 = 6%), the number of half-years (20 × 2 = 40) and the 6-month interest payment ($100 ÷ 2 = $50).</p>'},
+  {q:'b) 8 percent yield to maturity', gq:bondCalc('semi-annual','N',40,4,50), f:bondF(19.793,989.65,0.208,208,1197.65),
+   s:bondS(50,'N',40,4,19.793,989.65,0.208,208,1197.65,1197.93)+'<p class="note">Rates fell from 12% to 8%, so the price rose from $849.30 to $1,197.65.</p>'},
+  {q:'c) 10 percent yield to maturity (Professor added)', gq:bondCalc('semi-annual','N',40,5,50,true), f:bondF(17.159,857.95,0.142,142,999.95),
+   s:bondS(50,'N',40,5,17.159,857.95,0.142,142,999.95,1000.00)+'<p class="note">Yield equal to the coupon: effectively $1,000, par value.</p>'}
+ ]},
+{id:'bond-excelsior', w:10, t:'Yield to maturity: Excelsior Manufacturing (approximate YTM)', src:'ICQ Module 10, Problem YTM',
+ g:`<p>The Excelsior Manufacturing Company issued Bonds to raise money. These bonds have a maturity value of $1,000. They have 8 years to maturity. Annual interest is 11 percent ($110), paid semi-annually.</p><p>Compute the yield to maturity assuming: a) The bonds are currently selling for <b>$1,112.34</b>. b) The bonds are currently selling for <b>$949.47</b>.</p><p>Approximate yield to maturity is represented by <i>Y′</i>.</p>`,
+ parts:[
+  {q:'a) The bonds are currently selling for $1,112.34.',
+   gq:calc(['Y′ = ( Annual interest payment + ( Principal payment − Price of the bond ) ÷ Number of years to maturity ) ÷ ( 0.6 ( Price of the bond ) + 0.4 ( Principal payment ) )','= ( $_______ + ( $_______ − $_______ ) ÷ 8 ) ÷ ( 0.6 ( $_______ ) + 0.4 ( $_______ ) ) = {{f0}} ÷ ( {{f1}} + $400 ) = 0._______ = {{f2}}']),
+   f:[{l:'Numerator (adjusted annual return)',a:95.96,u:'$',tol:.02},{l:'0.6 × price of the bond',a:667.40,u:'$',tol:.02},{l:'Approximate yield to maturity Y′',a:9.0,u:'%',tol:.06}],
+   s:L('Numerator','$110 + ( $1,000 − $1,112.34 ) ÷ 8 = $110 − $14.04 = $95.96')+L('Denominator','0.6 ( $1,112.34 ) + 0.4 ( $1,000 ) = $667.40 + $400 = $1,067.40')+L('Y′','$95.96 ÷ $1,067.40 = 0.0899 = 9.0%')+'<p class="note">Optional: using a Financial Calculator: PV = $1,112.34, FV = $1,000, PMT = $55 (= $110 ÷ 2), n = 16 (= 8 × 2), %I/Y = ? Compute: %I/Y = 4.5% semi-annually × 2 = 9.0% annually. Price above par means the yield is below the 11% coupon.</p>'},
+  {q:'b) The bonds are currently selling for $949.47.',
+   gq:calc(['Y′ = ( Annual interest payment + ( Principal payment − Price of the bond ) ÷ Number of years to maturity ) ÷ ( 0.6 ( Price of the bond ) + 0.4 ( Principal payment ) )','= ( $_______ + ( $_______ − $_______ ) ÷ 8 ) ÷ ( 0.6 ( $_______ ) + 0.4 ( $_______ ) ) = {{f0}} ÷ ( {{f1}} + $400 ) = 0._______ = {{f2}}']),
+   f:[{l:'Numerator (adjusted annual return)',a:116.32,u:'$',tol:.02},{l:'0.6 × price of the bond',a:569.68,u:'$',tol:.02},{l:'Approximate yield to maturity Y′',a:12.0,u:'%',tol:.06}],
+   s:L('Numerator','$110 + ( $1,000 − $949.47 ) ÷ 8 = $110 + $6.32 = $116.32')+L('Denominator','0.6 ( $949.47 ) + 0.4 ( $1,000 ) = $569.68 + $400 = $969.68')+L('Y′','$116.32 ÷ $969.68 = 0.1200 = 12.0%')+'<p class="note">Optional: using a Financial Calculator: PV = $949.47, FV = $1,000, PMT = $55, n = 16, %I/Y = ? Compute: %I/Y = 6.0% semi-annually × 2 = 12.0% annually. Price below par means the yield is above the 11% coupon.</p>'}
  ]}
+
 
 ];
 
@@ -1741,7 +1882,13 @@ const FX = {
  tvm_deferred:['Deferred annuity (two steps)','Step 1: PV<sub>A</sub> of the annuity, valued one period before its first payment (Appendix D)<br>Step 2: discount that single amount back to time 0 (Appendix B)'],
  tvm_perp:['Perpetuity (equal payments)','PV = A ÷ i<br>where A = the amount of the perpetuity, i = interest rate'],
  tvm_gperp:['Growing perpetuity','PV = A<sub>1</sub> ÷ ( i − g )<br>where A<sub>1</sub> = payment in period 1, g = growth rate in the payment'],
- tvm_gann:['Growing annuity (with end date)','PV = A<sub>1</sub> ÷ ( i − g ) × [ 1 − ( ( 1 + g ) ÷ ( 1 + i ) )^n ]<br>where n = time limit when payments stop']
+ tvm_gann:['Growing annuity (with end date)','PV = A<sub>1</sub> ÷ ( i − g ) × [ 1 − ( ( 1 + g ) ÷ ( 1 + i ) )^n ]<br>where n = time limit when payments stop'],
+ bond_price:['Price of a bond','P<sub>b</sub> = PV of interest payments + PV of principal at maturity<br>P<sub>b</sub> = A × PV<sub>IFA</sub> ( n, Y ) + FV × PV<sub>IF</sub> ( n, Y ) (table method)<br>P<sub>b</sub> = A [ ( 1 − 1 ÷ ( 1 + Y )^n ) ÷ Y ] + FV [ 1 ÷ ( 1 + Y )^n ]<br>where A = interest (coupon) payment per period, FV = principal (maturity value), Y = yield per period, n = number of periods'],
+ bond_coupon:['Interest (coupon) payment','A = Principal × Contract (coupon) rate<br>Paid semi-annually: half of that amount every 6 months'],
+ bond_semi:['Semi-annual interest','n = years × 2<br>Y = annual yield ÷ 2<br>A = annual interest ÷ 2'],
+ bond_pv1:['Value today of one future cash flow','PV = CF ÷ ( 1 + i )^n'],
+ bond_rel:['Price and yield move in opposite directions','Yield below the coupon rate: price above $1,000 (premium)<br>Yield equal to the coupon rate: price of $1,000 (par)<br>Yield above the coupon rate: price below $1,000 (discount)'],
+ bond_ytm:['Approximate yield to maturity','Y′ = ( Annual interest payment + ( Principal payment − Price of the bond ) ÷ Number of years to maturity ) ÷ ( 0.6 ( Price of the bond ) + 0.4 ( Principal payment ) )']
 };
 const FXMAP = {
  'kramer-val':[['eac','eps'],['dps','payout','pe','dy']],
@@ -1840,7 +1987,13 @@ const FXMAP = {
  'tvm-quiz-pv8000':[['tvm_pv'],['tvm_pv'],['tvm_pv']],
  'tvm-quiz-fva9200':[['tvm_fva'],['tvm_fva'],['tvm_fva']],
  'tvm-quiz-champlain':[['tvm_fv'],['tvm_a_pva']],
- 'tvm-quiz-foresight':[['tvm_yield_fv','tvm_pv']]
+ 'tvm-quiz-foresight':[['tvm_yield_fv','tvm_pv']],
+ 'bond-cashflows':[['bond_coupon'],['bond_coupon']],
+ 'bond-pricing-basics':[['bond_pv1'],['bond_pv1','bond_rel']],
+ 'bond-wildrose':[['bond_price','bond_rel'],['bond_price','bond_rel'],['bond_price','bond_rel'],['bond_price','bond_rel']],
+ 'bond-appliedsoftware':[['bond_price','bond_rel'],['bond_price','bond_rel'],['bond_price','bond_rel']],
+ 'bond-sunfish':[['bond_price','bond_semi'],['bond_price','bond_semi'],['bond_price','bond_semi']],
+ 'bond-excelsior':[['bond_ytm','bond_rel'],['bond_ytm','bond_rel']]
 };
 const fxHTML = (p,pi) => ((FXMAP[p.id]||[])[pi]||[]).map(k=>L(FX[k][0],FX[k][1])).join('');
 
@@ -1850,7 +2003,7 @@ let store = {};
 try{ store = JSON.parse(localStorage.getItem(KEY)||'{}') || {}; }catch(e){ store = {}; }
 const setSync = t => { const el=document.getElementById('sync'); if(el) el.textContent=t; };
 const save = ()=>{ try{ localStorage.setItem(KEY, JSON.stringify(store)); }catch(e){} };
-const st = { mode:'week', week:2, test:1, idx:{2:0,3:0,4:0,5:0,6:0,7:0,8:0,9:0}, mixWeeks:new Set(WEEK_NUMS), mixOrder:[], mixPos:0, flagOnly:false };
+const st = { mode:'week', week:2, test:1, idx:{2:0,3:0,4:0,5:0,6:0,7:0,8:0,9:0,10:0}, mixWeeks:new Set(WEEK_NUMS), mixOrder:[], mixPos:0, flagOnly:false };
 const isFlagged = p => !!(store._flags && store._flags[p.id]);
 const flagCount = () => P.filter(isFlagged).length;
 const getNote = p => (store._notes && store._notes[p.id]) || '';
@@ -1900,7 +2053,7 @@ function isRight(f, raw){
 const fmt = f => {
   if(f.choice) return f.a;
   const a=f.a, abs=Math.abs(a);
-  let s = f.u==='f' ? abs.toFixed(3) : (abs>=1000 ? abs.toLocaleString('en-US',{maximumFractionDigits:0}) : String(+abs.toFixed(2)));
+  let s = f.u==='f' ? abs.toFixed(3) : (abs>=1000 ? abs.toLocaleString('en-US',(f.u==='$'&&abs%1>.004)?{minimumFractionDigits:2,maximumFractionDigits:2}:{maximumFractionDigits:0}) : String(+abs.toFixed(2)));
   if(f.u==='$'||f.u==='$M') s='$'+s;
   if(f.u==='$M') s+=' million';
   if(f.u==='%') s+='%';

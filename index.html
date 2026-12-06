@@ -57,8 +57,16 @@ h1{font-size:clamp(1.5rem,3.4vw,2.1rem);line-height:1.1;margin:0;font-weight:800
 .seg button{border:0;background:transparent;padding:8px 14px;border-radius:7px;cursor:pointer;font-weight:600;color:var(--muted)}
 .seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
 .toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.testseg{margin:0 0 10px}
+.testseg{display:flex;flex-wrap:wrap;align-items:flex-start;gap:8px 12px;margin:0 0 10px}
 .testseg button{font-size:.92rem}
+.tolder{align-self:center}
+.tolder>summary{cursor:pointer;list-style:none;font-size:.82rem;font-weight:600;color:var(--muted);padding:7px 11px;border:1px dashed var(--rule);border-radius:8px;user-select:none}
+.tolder>summary::-webkit-details-marker{display:none}
+.tolder>summary::before{content:"▸ ";}
+.tolder[open]>summary::before{content:"▾ ";}
+.tolder[open]>summary{margin-bottom:6px}
+.tolder .seg{box-shadow:none}
+.tolder .seg button{font-size:.8rem;padding:6px 10px}
 .overview{--wc:var(--w2);background:var(--paper);border-left:4px solid var(--wc);border-radius:0 10px 10px 0;box-shadow:var(--shadow);margin:0 0 16px;padding:2px 2px}
 .overview summary{cursor:pointer;list-style:none;font-weight:700;padding:10px 14px;color:var(--wc);display:flex;align-items:center;gap:8px}
 .overview summary::-webkit-details-marker{display:none}
@@ -260,7 +268,7 @@ table.apx thead th.hc{background:color-mix(in srgb,var(--wc) 30%,var(--wcs))}
   <header class="top">
     <div>
       <h1>ACCT224 Reviewer</h1>
-      <p class="sub">In-class problems and Connect quiz problems from Modules 2 to 8, rebuilt for practice. Type your answer, check it, then open the worked steps.</p>
+      <p class="sub">Modules 2–11: In-class problems and Connect quiz problems from Modules 2 to 11, rebuilt for practice. Type your answer, check it, then open the worked steps.</p>
     </div>
     <div class="toolbar">
       <div class="seg" role="group" aria-label="Practice mode">
@@ -274,7 +282,7 @@ table.apx thead th.hc{background:color-mix(in srgb,var(--wc) 30%,var(--wcs))}
 
   <section class="notesp" id="notesPanel" hidden aria-label="My notes"></section>
   <div id="weekUI">
-    <div class="seg testseg" role="group" aria-label="Test coverage" id="testseg"></div>
+    <div class="testseg" role="group" aria-label="Test coverage" id="testseg"></div>
     <div class="tabs" role="tablist" id="tabs"></div>
     <details class="overview" id="overview"></details>
   </div>
@@ -465,6 +473,7 @@ const TESTS = {
   2:{name:'Test 2 Reviewer', weeks:[6,7,8]},
   3:{name:'Test 3 Reviewer', weeks:[9,10]}
 };
+const CUR_TEST = Math.max(...Object.keys(TESTS).map(Number));   // the newest test is the main tab
 const testOf = w => +(Object.keys(TESTS).find(k=>TESTS[k].weeks.includes(w)) || 1);
 const OVERVIEWS = {
   2:`<p class="ov-h">Module 2 (Chapter 2): Review of Accounting</p>
@@ -2003,12 +2012,12 @@ let store = {};
 try{ store = JSON.parse(localStorage.getItem(KEY)||'{}') || {}; }catch(e){ store = {}; }
 const setSync = t => { const el=document.getElementById('sync'); if(el) el.textContent=t; };
 const save = ()=>{ try{ localStorage.setItem(KEY, JSON.stringify(store)); }catch(e){} };
-const st = { mode:'week', week:2, test:1, idx:{2:0,3:0,4:0,5:0,6:0,7:0,8:0,9:0,10:0}, mixWeeks:new Set(WEEK_NUMS), mixOrder:[], mixPos:0, flagOnly:false };
+const st = { mode:'week', week:TESTS[CUR_TEST].weeks[0], test:CUR_TEST, idx:{2:0,3:0,4:0,5:0,6:0,7:0,8:0,9:0,10:0}, mixWeeks:new Set(WEEK_NUMS), mixOrder:[], mixPos:0, flagOnly:false };
 const isFlagged = p => !!(store._flags && store._flags[p.id]);
 const flagCount = () => P.filter(isFlagged).length;
 const getNote = p => (store._notes && store._notes[p.id]) || '';
 const noteCount = () => P.filter(p=>getNote(p).trim()).length;
-if(store._ui){ try{ Object.assign(st.idx, store._ui.idx||{}); st.week = store._ui.week||2; st.test = testOf(st.week); }catch(e){} }
+if(store._ui){ try{ Object.assign(st.idx, store._ui.idx||{}); const w=store._ui.week; if(TESTS[CUR_TEST].weeks.includes(w)) st.week=w; st.test = testOf(st.week); }catch(e){} }   // always open on the current test
 
 const byWeek = w => P.filter(p=>p.w===w);
 const fid = (p,pi,fi)=>`${p.id}-${pi}-${fi}`;
@@ -2096,10 +2105,12 @@ const esc = s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;
 const wvar = w => `--wc:var(--w${w});--wcs:var(--w${w}s)`;
 
 function renderTestSeg(){
-  $('#testseg').innerHTML = Object.keys(TESTS).map(n=>{
-    const t=TESTS[n];
-    return `<button aria-pressed="${st.test===+n}" data-test="${n}">${t.name} <span style="opacity:.75;font-weight:500">(Wk ${t.weeks.length>1?t.weeks[0]+'–'+t.weeks[t.weeks.length-1]:t.weeks[0]})</span></button>`;
-  }).join('');
+  const lab = n => { const t=TESTS[n]; return `${t.name} <span style="opacity:.75;font-weight:500">(Wk ${t.weeks.length>1?t.weeks[0]+'–'+t.weeks[t.weeks.length-1]:t.weeks[0]})</span>`; };
+  const older = Object.keys(TESTS).map(Number).filter(n=>n!==CUR_TEST);
+  const el = $('#testseg'), prev = el.querySelector('.tolder');
+  const keepOpen = st.test!==CUR_TEST || (prev && prev.open);
+  el.innerHTML = `<div class="seg"><button aria-pressed="${st.test===CUR_TEST}" data-test="${CUR_TEST}">${lab(CUR_TEST)}</button></div>`+
+    `<details class="tolder"${keepOpen?' open':''}><summary>Earlier tests: ${older.map(n=>'Test '+n).join(', ')}</summary><div class="seg">${older.map(n=>`<button aria-pressed="${st.test===n}" data-test="${n}">${lab(n)}</button>`).join('')}</div></details>`;
   $('#testseg').querySelectorAll('button').forEach(b=>b.onclick=()=>{
     const n=+b.dataset.test;
     st.test=n;

@@ -1,6 +1,8 @@
 # ACCT224 Reviewer
 
-A browser-based problem reviewer for ACCT 224 (Corporate Finance 1) — practice problems recreated from the in-class question (ICQ) handouts and Connect textbook quizzes, for Weeks 2 through 10 (Week 1 is concepts-only and intentionally excluded).
+Modules 2–11: In-class problems and Connect quiz problems from Modules 2 to 11, rebuilt for practice. Type your answer, check it, then open the worked steps.
+
+A browser-based problem reviewer for ACCT 224 (Corporate Finance 1). Week 1 is concepts-only and intentionally excluded.
 
 **Live site:** enable GitHub Pages for this repo (Settings → Pages → Source: Deploy from a branch → `main` / `/ (root)`), then the reviewer is at:
 `https://snowabraxas.github.io/acct224-reviewer/`
@@ -9,7 +11,7 @@ A browser-based problem reviewer for ACCT 224 (Corporate Finance 1) — practice
 
 - Recreates each week's problems with real answer fields you type into and check, worked steps you can reveal, and a "Show formulas" view scoped to just the formulas that part needs.
 - Colour-codes each week for quick visual recall.
-- Two modes: **Week by week** (follows the course in order, grouped under a Test 1 / Test 2 / Test 3 selector) and **Mixed practice** (shuffles across whichever weeks you pick, with a filter for problems flagged "review again later").
+- Two modes: **Week by week** (follows the course in order; the page always opens on the current test, Test 3, and Tests 1 and 2 sit under a collapsed "Earlier tests" control) and **Mixed practice** (shuffles across whichever weeks you pick, with a filter for problems flagged "review again later").
 - For Weeks 9 and 10 (time value of money, bond valuation), every question has a "Show tables" panel with textbook Appendix A to D (future and present value of $1 and of an annuity), computed and rounded to 3 decimals; tap a factor to box its row and column.
 - Lets you flag problems for review and attach free-text notes on what's tripping you up, with a consolidated "My notes" panel.
 - Saves your answers, flags and notes in your browser so you don't lose progress between visits. There are no accounts and no sign-in: open the link and start working.

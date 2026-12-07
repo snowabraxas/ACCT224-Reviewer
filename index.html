@@ -438,17 +438,17 @@ function mathify(line){
 
 const calc = lines => '<div class="calc">' + lines.map(l=>`<div>${mathify(l)}</div>`).join('') + '</div>';
 const bondMoney = n => '$'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
-const bondCalc = (ann,N,n,iy,A,eff) => '<p class="note"><b>Calculation of the total present value (i.e. the price) of the bond</b></p><div class="bondc">' +
+const bondCalc = (ann,N,n,iy,A,eff,F='1,000') => '<p class="note"><b>Calculation of the total present value (i.e. the price) of the bond</b></p><div class="bondc">' +
   wst(['','Formula','','Factor','','Present value'],[
     ['Present value of interest payments ('+ann+' annuity)','PV<sub>A</sub> = A × PV<sub>IFA</sub> ('+N+' = '+n+', %I/Y = '+iy+')','= $'+A+' ×','{{f0}}','=','{{f1}}'],
-    ['Present value of principal payment at maturity','PV = FV × PV<sub>IF</sub> ('+N+' = '+n+', %I/Y = '+iy+')','= $1,000 ×','{{f2}}','=','{{f3}}'],
+    ['Present value of principal payment at maturity','PV = FV × PV<sub>IF</sub> ('+N+' = '+n+', %I/Y = '+iy+')','= $'+F+' ×','{{f2}}','=','{{f3}}'],
     ['<b>Total present value (i.e. the price) of the bond</b>','','','','','{{f4}}']],[2]).replace(/<td class="([^"]*)">= \$/g,'<td class="$1 bx">= $') + '</div>' +
   (eff?'<p class="note">Total present value: effectively $________</p>':'') +
-  '<p class="note">Optional: using a Financial Calculator: PV = ? &nbsp; FV = $1,000 &nbsp; PMT = $'+A+' &nbsp; '+N+' = '+n+' &nbsp; %I/Y = '+iy+'% &nbsp; Compute: PV = $__________</p>';
+  '<p class="note">Optional: using a Financial Calculator: PV = ? &nbsp; FV = $'+F+' &nbsp; PMT = $'+A+' &nbsp; '+N+' = '+n+' &nbsp; %I/Y = '+iy+'% &nbsp; Compute: PV = $__________</p>';
 const bondF = (fa,pi,fp,pp,tot) => [{l:'PVIFA factor (Appendix D)',a:fa,u:'f'},{l:'PV of interest payments',a:pi,u:'$'},{l:'PVIF factor (Appendix B)',a:fp,u:'f'},{l:'PV of principal at maturity',a:pp,u:'$'},{l:'Price of the bond',a:tot,u:'$'}];
-const bondS = (A,N,n,iy,fa,pi,fp,pp,tot,calc) =>
+const bondS = (A,N,n,iy,fa,pi,fp,pp,tot,calc,F='1,000') =>
   L('Interest payments','Appendix D, '+N+' = '+n+', '+iy+'% → '+fa.toFixed(3)+'; $'+A+' × '+fa.toFixed(3)+' = '+bondMoney(pi)) +
-  L('Principal at maturity','Appendix B, '+N+' = '+n+', '+iy+'% → '+fp.toFixed(3)+'; $1,000 × '+fp.toFixed(3)+' = '+bondMoney(pp)) +
+  L('Principal at maturity','Appendix B, '+N+' = '+n+', '+iy+'% → '+fp.toFixed(3)+'; $'+F+' × '+fp.toFixed(3)+' = '+bondMoney(pp)) +
   L('Price of the bond',bondMoney(pi)+' + '+bondMoney(pp)+' = '+bondMoney(tot)) +
   L('Financial calculator','PV = '+bondMoney(calc)+' (no rounded factors)');
 const tl = vals => tb(vals.map((v,k)=>k?('Time='+k):'Today<br>Time=0'), [vals]);
@@ -1776,7 +1776,59 @@ const P = [
    gq:calc(['Y′ = ( Annual interest payment + ( Principal payment − Price of the bond ) ÷ Number of years to maturity ) ÷ ( 0.6 ( Price of the bond ) + 0.4 ( Principal payment ) )','= ( $_______ + ( $_______ − $_______ ) ÷ 8 ) ÷ ( 0.6 ( $_______ ) + 0.4 ( $_______ ) ) = {{f0}} ÷ ( {{f1}} + $400 ) = 0._______ = {{f2}}']),
    f:[{l:'Numerator (adjusted annual return)',a:116.32,u:'$',tol:.02},{l:'0.6 × price of the bond',a:569.68,u:'$',tol:.02},{l:'Approximate yield to maturity Y′',a:12.0,u:'%',tol:.06}],
    s:L('Numerator','$110 + ( $1,000 − $949.47 ) ÷ 8 = $110 + $6.32 = $116.32')+L('Denominator','0.6 ( $949.47 ) + 0.4 ( $1,000 ) = $569.68 + $400 = $969.68')+L('Y′','$116.32 ÷ $969.68 = 0.1200 = 12.0%')+'<p class="note">Optional: using a Financial Calculator: PV = $949.47, FV = $1,000, PMT = $55, n = 16, %I/Y = ? Compute: %I/Y = 6.0% semi-annually × 2 = 12.0% annually. Price below par means the yield is above the 11% coupon.</p>'}
+ ]},
+{id:'bond-quiz-tyler', w:10, t:'Tyler Food chain: approximate yield to maturity', src:'Connect quiz, Module 10',
+ g:`<p>Bonds issued by the Tyler Food chain have a par value of $1,000, are selling for $1,110, and have 20 years remaining to maturity. Annual interest payment is 19.5 percent ($195), paid semiannually.</p><p>Compute the approximate yield to maturity. Round the final answer to 2 decimal places.</p>`,
+ parts:[
+  {q:'Approximate yield to maturity', gq:calc(['Y′ = ( Annual interest payment + ( Principal payment − Price of the bond ) ÷ Number of years to maturity ) ÷ ( 0.6 ( Price of the bond ) + 0.4 ( Principal payment ) )','= ( $_______ + ( $_______ − $_______ ) ÷ ___ ) ÷ ( 0.6 ( $_______ ) + 0.4 ( $_______ ) ) = {{f0}} ÷ ( {{f1}} + $400 ) = 0._______ = {{f2}}']),
+   f:[{l:'Numerator (adjusted annual return)',a:189.50,u:'$',tol:.02},{l:'0.6 × price of the bond',a:666,u:'$',tol:.02},{l:'Approximate yield to maturity',a:17.78,u:'%',tol:.006}],
+   s:L('Numerator','$195 + ( $1,000 − $1,110 ) ÷ 20 = $195 − $5.50 = $189.50')+L('Denominator','0.6 ( $1,110 ) + 0.4 ( $1,000 ) = $666 + $400 = $1,066')+L('Y′','$189.50 ÷ $1,066 = 0.1778 = 17.78%')+'<p class="note">Use the annual interest ($195) and the number of years (20) in this formula, even though interest is paid semiannually. Price above par, so the yield (17.78%) is below the 19.5% coupon.</p>'}
+ ]},
+{id:'bond-quiz-spacey', w:10, tbl:'D', t:'Spacey Musk: is the Bathroom Sinks bond overpriced?', src:'Connect quiz, Module 10',
+ g:`<p>Spacey Musk calls his broker to inquire about purchasing a bond of Bathroom Sinks Corporation. His broker quotes a price of $1,170. Spacey does not seem concerned that the bond might be overpriced based on the facts involved. The $1,000 par value bond pays 15 percent annual interest payable semiannually, and has 15 years remaining until maturity. The current yield to maturity on similar bonds is 14 percent.</p><p>Use Appendix B and Appendix D. Round “PV Factor” to 3 decimal places. Do not round intermediate calculations. Round the final answer to 2 decimal places.</p>` +
+  tb(['Relevant information','',''],[
+   ['<b>Market Rate or “Yield” (semi-annual)</b>','Annual rate 14.0% / 2 periods per year =','7.0%'],
+   ['<b>Principal Amount</b>','','$1,000'],
+   ['<b>Periodic Payment (semi-annual annuity): “A”</b>','“A” = $1,000 × 15.0% / 2 =','$75'],
+   ['<b>Number of periods “n”</b>','n = 15 years × 2 periods per year =','30 periods']]),
+ parts:[
+  {q:'a. Compute the new price of the bond.', gq:bondCalc('semi-annual','N',30,7,75), f:bondF(12.409,930.68,0.131,131,1061.68),
+   s:bondS(75,'N',30,7,12.409,930.68,0.131,131,1061.68,1062.05)+'<p class="note">$75 × 12.409 = $930.675; keep it unrounded: $930.675 + $131 = $1,061.675 ≈ $1,061.68.</p>'},
+  {q:'b. Do you think the bond is overpriced?', f:[{l:'Is the bond overpriced?',a:'Yes',choice:['Yes','No']}],
+   s:L('Compare','Broker’s quote $1,170 vs value $1,061.68')+L('Answer','Yes: the quote is about $108 more than the bond is worth at a 14% yield')}
+ ]},
+{id:'bond-quiz-martin', w:10, tbl:'D', t:'Martin Shipping Lines: new price after the inflation premium falls', src:'Connect quiz, Module 10',
+ g:`<p>Martin Shipping Lines issued bonds 10 years ago at $1,000 per bond. The bonds had a 30-year life when issued, with semiannual payments at the then annual rate of 7 percent. This return was in line with required returns by bondholders at that point, as described below:</p>` +
+  tb(['',''],[['Real rate of return','2%'],['Inflation premium','4'],['Risk premium','3'],['<b>Total return</b>','9%']]) +
+  `<p>Assume that today the inflation premium is only 1 percent and is appropriately reflected in the required return (or yield to maturity) of the bonds.</p><p>Compute the new price of the bond. Use Appendix B and Appendix D. Round “PV Factor” to 3 decimal places. Do not round intermediate calculations. Round the final answer to 2 decimal places.</p>`,
+ parts:[
+  {q:'Step 1: today’s yield, periods and payment', gq:calc(['Required return today = Real rate + Inflation premium + Risk premium = ___% + ___% + ___% = {{f0}}','Yield per period = ___% ÷ 2 = {{f1}}','n = ( 30 − 10 ) years remaining × 2 = {{f2}}','A = $1,000 × 7% ÷ 2 = {{f3}}']),
+   f:[{l:'Required return today (annual)',a:6,u:'%',tol:.01},{l:'Yield per 6-month period',a:3,u:'%',tol:.01},{l:'Number of periods n',a:40,tol:.01},{l:'Semi-annual interest A',a:35,u:'$',tol:.01}],
+   s:L('Required return','2% + 1% + 3% = 6% (only the inflation premium changed)')+L('Semi-annual','6% ÷ 2 = 3% per period; 20 years left × 2 = 40 periods; $70 ÷ 2 = $35')+'<p class="note">The 7% coupon stays fixed for the life of the bond. Use the years remaining (20), not the original 30.</p>'},
+  {q:'Step 2: compute the new price of the bond', gq:bondCalc('semi-annual','N',40,3,35), f:bondF(23.115,809.03,0.307,307,1116.03),
+   s:bondS(35,'N',40,3,23.115,809.03,0.307,307,1116.03,1115.57)+'<p class="note">$35 × 23.115 = $809.025; $809.025 + $307 = $1,116.025 ≈ $1,116.03. The yield fell from 9% to 6%, so the price rose above $1,000.</p>'}
+ ]},
+{id:'bond-quiz-25000', w:10, tbl:'D', t:'$25,000 bond: price paid at an 8.5% yield', src:'Connect quiz, Module 10',
+ g:`<p>A bond just purchased pays annual interest of 10 percent. In seven years it matures at its face value of $25,000.</p><p>What price was paid if current yields on a bond of this risk are 8.5 percent? Use Appendix D and Appendix B. Round “PV Factor” to 3 decimal places. Do not round intermediate calculations. Round the final answer to nearest whole dollar.</p><p class="note">The Show tables panel has whole-number rates only, so work the 8.5% factors with the formulas and round them to 3 decimals: PV<sub>IFA</sub> = ( 1 − 1 ÷ 1.085<sup>7</sup> ) ÷ 0.085 = 5.119 and PV<sub>IF</sub> = 1 ÷ 1.085<sup>7</sup> = 0.565.</p>`,
+ parts:[
+  {q:'Purchase price (A = $25,000 × 10% = $2,500)', gq:bondCalc('annual','n',7,8.5,'2,500',false,'25,000'), f:bondF(5.119,12797.50,0.565,14125,26923),
+   s:bondS('2,500','n',7,8.5,5.119,12797.50,0.565,14125,26922.50,26919.44,'25,000')+'<p class="note">The face value here is $25,000, so the principal and the interest ($25,000 × 10% = $2,500) both scale up. $26,922.50 rounds to $26,923.</p>'}
+ ]},
+{id:'bond-quiz-tincan', w:10, tbl:'D', t:'Tin Can Telephone: bond prices at three maturities', src:'Connect quiz, Module 10',
+ g:`<p>Tin Can Telephone Company has a $1,000 par value bond outstanding that pays 18 percent interest with annual payments. The current yield to maturity on such bonds in the market is 20 percent. Use Appendix B and Appendix D.</p><p>Compute the price of the bonds for these maturity dates. Round “PV Factor” to 3 decimal places. Do not round intermediate calculations. Round the final answers to 2 decimal places.</p><p class="note">A = $1,000 × 18% = $180 a year; yield 20%.</p>`,
+ parts:[
+  {q:'a. 25 years', gq:bondCalc('annual','n',25,20,180), f:bondF(4.948,890.64,0.010,10,900.64), s:bondS(180,'n',25,20,4.948,890.64,0.010,10,900.64,901.05)},
+  {q:'b. 18 years', gq:bondCalc('annual','n',18,20,180), f:bondF(4.812,866.16,0.038,38,904.16), s:bondS(180,'n',18,20,4.812,866.16,0.038,38,904.16,903.76)},
+  {q:'c. 9 years', gq:bondCalc('annual','n',9,20,180), f:bondF(4.031,725.58,0.194,194,919.58), s:bondS(180,'n',9,20,4.031,725.58,0.194,194,919.58,919.38)+'<p class="note">Yield (20%) above the coupon (18%): a discount bond. The discount shrinks as maturity gets closer: $900.64 at 25 years, $904.16 at 18, $919.58 at 9.</p>'}
+ ]},
+{id:'bond-quiz-midland', w:10, tbl:'D', t:'Midland Oil: bond prices at three yields', src:'Connect quiz, Module 10',
+ g:`<p>Midland Oil has $1,000 par value (maturity value) bonds outstanding at 11 percent interest. The bonds will mature in 10 years with annual payments. Use Appendix B and Appendix D.</p><p>Compute the current price of the bonds if the present yield to maturity is: a. 10 percent; b. 13 percent; c. 16 percent. Round “PV Factor” to 3 decimal places. Do not round intermediate calculations. Round the final answers to 2 decimal places.</p><p class="note">A = $1,000 × 11% = $110 a year; n = 10.</p>`,
+ parts:[
+  {q:'a. 10 percent', gq:bondCalc('annual','n',10,10,110), f:bondF(6.145,675.95,0.386,386,1061.95), s:bondS(110,'n',10,10,6.145,675.95,0.386,386,1061.95,1061.45)+'<p class="note">Yield below the 11% coupon: premium.</p>'},
+  {q:'b. 13 percent', gq:bondCalc('annual','n',10,13,110), f:bondF(5.426,596.86,0.295,295,891.86), s:bondS(110,'n',10,13,5.426,596.86,0.295,295,891.86,891.48)},
+  {q:'c. 16 percent', gq:bondCalc('annual','n',10,16,110), f:bondF(4.833,531.63,0.227,227,758.63), s:bondS(110,'n',10,16,4.833,531.63,0.227,227,758.63,758.34)+'<p class="note">The higher the yield, the lower the price: $1,061.95 at 10%, $891.86 at 13%, $758.63 at 16%.</p>'}
  ]}
+
 
 
 ];
@@ -1897,6 +1949,7 @@ const FX = {
  bond_semi:['Semi-annual interest','n = years × 2<br>Y = annual yield ÷ 2<br>A = annual interest ÷ 2'],
  bond_pv1:['Value today of one future cash flow','PV = CF ÷ ( 1 + i )^n'],
  bond_rel:['Price and yield move in opposite directions','Yield below the coupon rate: price above $1,000 (premium)<br>Yield equal to the coupon rate: price of $1,000 (par)<br>Yield above the coupon rate: price below $1,000 (discount)'],
+ bond_req:['Required rate of return (yield)','Required return = Real rate of return + Inflation premium + Risk premium'],
  bond_ytm:['Approximate yield to maturity','Y′ = ( Annual interest payment + ( Principal payment − Price of the bond ) ÷ Number of years to maturity ) ÷ ( 0.6 ( Price of the bond ) + 0.4 ( Principal payment ) )']
 };
 const FXMAP = {
@@ -2002,7 +2055,13 @@ const FXMAP = {
  'bond-wildrose':[['bond_price','bond_rel'],['bond_price','bond_rel'],['bond_price','bond_rel'],['bond_price','bond_rel']],
  'bond-appliedsoftware':[['bond_price','bond_rel'],['bond_price','bond_rel'],['bond_price','bond_rel']],
  'bond-sunfish':[['bond_price','bond_semi'],['bond_price','bond_semi'],['bond_price','bond_semi']],
- 'bond-excelsior':[['bond_ytm','bond_rel'],['bond_ytm','bond_rel']]
+ 'bond-excelsior':[['bond_ytm','bond_rel'],['bond_ytm','bond_rel']],
+ 'bond-quiz-tyler':[['bond_ytm','bond_rel']],
+ 'bond-quiz-spacey':[['bond_price','bond_semi'],['bond_rel']],
+ 'bond-quiz-martin':[['bond_req','bond_semi'],['bond_price','bond_rel']],
+ 'bond-quiz-25000':[['bond_price','bond_coupon']],
+ 'bond-quiz-tincan':[['bond_price','bond_rel'],['bond_price','bond_rel'],['bond_price','bond_rel']],
+ 'bond-quiz-midland':[['bond_price','bond_rel'],['bond_price','bond_rel'],['bond_price','bond_rel']]
 };
 const fxHTML = (p,pi) => ((FXMAP[p.id]||[])[pi]||[]).map(k=>L(FX[k][0],FX[k][1])).join('');
 

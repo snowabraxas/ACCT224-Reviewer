@@ -13,8 +13,8 @@
   --field:#FFFFFF; --fieldline:#B9C5BE;
   --ok:#2E7A47; --okbg:#E3F2E8; --bad:#B3261E; --badbg:#FBE7E5;
   --warn:#8A6400; --warnbg:#FDF3D7;
-  --w2:#1E6E8C; --w3:#6A4AA5; --w4:#A9680C; --w5:#B23452; --w6:#1F7A4D; --w7:#3B4FA6; --w8:#B6552C; --w9:#5E7A12; --w10:#4A5A6A;
-  --w2s:#DCEDF3; --w3s:#EAE3F5; --w4s:#F6EBD9; --w5s:#F6E0E5; --w6s:#DFF1E6; --w7s:#E2E5F5; --w8s:#F3E3D8; --w9s:#ECF2DA; --w10s:#E3E8ED;
+  --w2:#1E6E8C; --w3:#6A4AA5; --w4:#A9680C; --w5:#B23452; --w6:#1F7A4D; --w7:#3B4FA6; --w8:#B6552C; --w9:#5E7A12; --w10:#4A5A6A; --w11:#8E2C7A;
+  --w2s:#DCEDF3; --w3s:#EAE3F5; --w4s:#F6EBD9; --w5s:#F6E0E5; --w6s:#DFF1E6; --w7s:#E2E5F5; --w8s:#F3E3D8; --w9s:#ECF2DA; --w10s:#E3E8ED; --w11s:#F2DFEE;
   --shadow:0 1px 0 rgba(23,34,45,.06),0 8px 24px -12px rgba(23,34,45,.25);
   color-scheme:light;
   box-sizing:border-box;
@@ -26,8 +26,8 @@
     --field:#121A20; --fieldline:#3A4853;
     --ok:#6FCB8E; --okbg:#173325; --bad:#F08A80; --badbg:#3A1D1B;
     --warn:#E8C45C; --warnbg:#3A3015;
-    --w2:#5DB7D8; --w3:#AC90E4; --w4:#E4A64C; --w5:#EE7C95; --w6:#4FBE86; --w7:#9AA7EA; --w8:#E8926B; --w9:#A9C65A; --w10:#A9B8C8;
-    --w2s:#16323D; --w3s:#2A2340; --w4s:#382A14; --w5s:#3B1C25; --w6s:#13301F; --w7s:#242B4A; --w8s:#3A2418; --w9s:#252F10; --w10s:#232A31;
+    --w2:#5DB7D8; --w3:#AC90E4; --w4:#E4A64C; --w5:#EE7C95; --w6:#4FBE86; --w7:#9AA7EA; --w8:#E8926B; --w9:#A9C65A; --w10:#A9B8C8; --w11:#D88CC8;
+    --w2s:#16323D; --w3s:#2A2340; --w4s:#382A14; --w5s:#3B1C25; --w6s:#13301F; --w7s:#242B4A; --w8s:#3A2418; --w9s:#252F10; --w10s:#232A31; --w11s:#34182F;
     --shadow:0 1px 0 rgba(0,0,0,.3),0 10px 28px -14px rgba(0,0,0,.7);
     color-scheme:dark;
   }
@@ -37,8 +37,8 @@
   --field:#121A20; --fieldline:#3A4853;
   --ok:#6FCB8E; --okbg:#173325; --bad:#F08A80; --badbg:#3A1D1B;
   --warn:#E8C45C; --warnbg:#3A3015;
-  --w2:#5DB7D8; --w3:#AC90E4; --w4:#E4A64C; --w5:#EE7C95; --w6:#4FBE86; --w7:#9AA7EA; --w8:#E8926B; --w9:#A9C65A; --w10:#A9B8C8;
-  --w2s:#16323D; --w3s:#2A2340; --w4s:#382A14; --w5s:#3B1C25; --w6s:#13301F; --w7s:#242B4A; --w8s:#3A2418; --w9s:#252F10; --w10s:#232A31;
+  --w2:#5DB7D8; --w3:#AC90E4; --w4:#E4A64C; --w5:#EE7C95; --w6:#4FBE86; --w7:#9AA7EA; --w8:#E8926B; --w9:#A9C65A; --w10:#A9B8C8; --w11:#D88CC8;
+  --w2s:#16323D; --w3s:#2A2340; --w4s:#382A14; --w5s:#3B1C25; --w6s:#13301F; --w7s:#242B4A; --w8s:#3A2418; --w9s:#252F10; --w10s:#232A31; --w11s:#34182F;
   --shadow:0 1px 0 rgba(0,0,0,.3),0 10px 28px -14px rgba(0,0,0,.7);
   color-scheme:dark;
 }
@@ -456,7 +456,7 @@ const L = (a,b) => `<div class="ln"><b>${a}</b><span>${b}</span></div>`;
 const M = ['Jan','Feb','Mar','Apr','May','Jun'];
 const monthFields = (vals, u, extra) => vals.map((v,i)=>Object.assign({l:M[i], a:v, u:u||'$'}, extra||{}));
 
-const WEEK_NUMS=[2,3,4,5,6,7,8,9,10];
+const WEEK_NUMS=[2,3,4,5,6,7,8,9,10,11];
 const WEEKS = {
   2:{name:'Week 2', topic:'Financial statements and cash flow', mod:'Module 2'},
   3:{name:'Week 3', topic:'Ratio analysis', mod:'Module 3'},
@@ -466,12 +466,13 @@ const WEEKS = {
   7:{name:'Week 7', topic:'Cash, receivables and inventory management', mod:'Module 7'},
   8:{name:'Week 8', topic:'Sources of short-term financing', mod:'Module 8'},
   9:{name:'Week 9', topic:'Time value of money', mod:'Module 9', tables:true},
-  10:{name:'Week 10', topic:'Bond valuation and rates of return', mod:'Module 10', tables:true}
+  10:{name:'Week 10', topic:'Bond valuation and rates of return', mod:'Module 10', tables:true},
+  11:{name:'Week 11', topic:'Equity valuation and rates of return', mod:'Module 11', tables:true}
 };
 const TESTS = {
   1:{name:'Test 1 Reviewer', weeks:[2,3,4,5]},
   2:{name:'Test 2 Reviewer', weeks:[6,7,8]},
-  3:{name:'Test 3 Reviewer', weeks:[9,10]}
+  3:{name:'Test 3 Reviewer', weeks:[9,10,11]}
 };
 const CUR_TEST = Math.max(...Object.keys(TESTS).map(Number));   // the newest test is the main tab
 const testOf = w => +(Object.keys(TESTS).find(k=>TESTS[k].weeks.includes(w)) || 1);
@@ -527,7 +528,28 @@ ${tb(['TVM tool','Future value table','Present value table'],[
 <li>The required rate of return is composed of a real rate of return, an inflation premium, and a risk premium.</li>
 <li>The price, or current value, of a bond is equal to the present value of interest (or coupon) payments (I) over the life of the bond plus the present value of the principal payment (P) at maturity. The discount rate used is the yield to maturity (Y).</li>
 </ul>
-<p class="ov-note">Bond prices use Appendix D for the interest payments and Appendix B for the principal: every question below has a <b>Show tables</b> button.</p>`
+<p class="ov-note">Bond prices use Appendix D for the interest payments and Appendix B for the principal: every question below has a <b>Show tables</b> button.</p>`,
+  11:`<p class="ov-h">Module 11 (conclude Chapter 10): Equity Valuation and Rates of Return</p>
+<p>In Module 11 we will apply the time value of money concept to valuing financial assets that are Equity, such preferred stock and common stock.</p>
+<p>Financial calculators are optional, but if you do choose to use one (such as BA II Plus and HP 10) you can follow the textbook in Chapters 9 and 10. Please peruse APPENDIX E in the text book to familiarize yourself with basic instructions for commonly used financial calculations.</p>
+<p class="ov-h">Learning outcomes</p>
+<ul>
+<li>LO-1: Describe the valuation of a financial asset as based on the present value of future cash flows</li>
+<li><s>LO-2: Propose that the required rate of return in valuing an asset is based on the risk involved</s></li>
+<li>LO-3: Assess the current value (price) of <s>bonds,</s> preferred shares (perpetuals), and common shares based on the future benefits (cash flows)</li>
+<li>LO-4: Evaluate the yields on financial claims based on the relationship between current price and future expected cash flows</li>
+<li>LO-5: Describe the use of a price-earnings ratio to determine value</li>
+</ul>
+<p class="ov-note">The struck-out learning outcomes were examined in Module 10. In this module, we will cover the content from Chapter 10 (sections pertinent to Preferred Stock and Common Stock).</p>
+<p class="ov-h">Module summary</p>
+<ul>
+<li>Valuation of financial assets (preferred stock and common stock, also bonds) is determining the present value of future cash flows.</li>
+<li>The discount rate used in the valuation process is called the rate of return or yield to maturity.</li>
+<li>The required rate of return is composed of a real rate of return, an inflation premium, and a risk premium.</li>
+<li>The value of preferred stock is the present value of an infinite stream of level dividend payments. In general, the value of common stock is also the present value of an expected stream of future dividends. However, there are 3 possible scenarios: no growth, constant growth, and supernormal growth.</li>
+<li>The price-earnings (P/E) ratio is an easy rule of thumb used to determine the value of a common stock.</li>
+</ul>
+<p class="ov-note"><b>Test #3:</b> Thursday, December 17. Focus on Modules 9–11 (since the last test), on paper and on campus; expect assigned seating. Pre-test review session Friday, December 11: email topics or questions in advance.</p>`
 };
 
 /* ---------- shared data blocks ---------- */
@@ -1827,7 +1849,113 @@ const P = [
   {q:'a. 10 percent', gq:bondCalc('annual','n',10,10,110), f:bondF(6.145,675.95,0.386,386,1061.95), s:bondS(110,'n',10,10,6.145,675.95,0.386,386,1061.95,1061.45)+'<p class="note">Yield below the 11% coupon: premium.</p>'},
   {q:'b. 13 percent', gq:bondCalc('annual','n',10,13,110), f:bondF(5.426,596.86,0.295,295,891.86), s:bondS(110,'n',10,13,5.426,596.86,0.295,295,891.86,891.48)},
   {q:'c. 16 percent', gq:bondCalc('annual','n',10,16,110), f:bondF(4.833,531.63,0.227,227,758.63), s:bondS(110,'n',10,16,4.833,531.63,0.227,227,758.63,758.34)+'<p class="note">The higher the yield, the lower the price: $1,061.95 at 10%, $891.86 at 13%, $758.63 at 16%.</p>'}
+ ]},
+/* ===================== WEEK 11: Equity valuation and rates of return (Test 3) ===================== */
+{id:'eq-xtech', w:11, t:'X-Tech preferred shares: price and yield', src:'ICQ Module 11, question similar to Problem 22',
+ g:`<p>X-Tech issued <b>preferred shares</b> many years ago. They carry a fixed dividend of $5 per share.</p><p>With the passage of time, yields have soared from the original 5 percent to 12 percent (yield is the same as required rate of return).</p><p>a. What was the original issue price? b. What is the current value of a X-Tech preferred share? c. If the yield on the Preferred Stock Index declines, how will the price of these preferred shares be affected?</p>`,
+ parts:[
+  {q:'(a) Original price', gq:calc(['P<sub>p</sub> = D<sub>p</sub> ÷ K<sub>p</sub> = $____ ÷ 0.____ = {{f0}}']), f:[{l:'Original issue price',a:100,u:'$',tol:.01}],
+   s:L('Calculation','P<sub>p</sub> = $5 ÷ 0.05 = $100.00')},
+  {q:'(b) Current value', gq:calc(['P<sub>p</sub> = D<sub>p</sub> ÷ K<sub>p</sub> = $____ ÷ 0.____ = {{f0}}']), f:[{l:'Current value',a:41.67,u:'$',tol:.01}],
+   s:L('Calculation','P<sub>p</sub> = $5 ÷ 0.12 = $41.67')+'<p class="note">The dividend stays at $5; only the yield changed. Yield up from 5% to 12%, price down from $100 to $41.67.</p>'},
+  {q:'(c) If the yield on the Preferred Stock Index declines, how will the price of these preferred shares be affected?',
+   gq:`<p>The price of preferred stock will {{f0}} as yields decline. Since preferred stock is a fixed income security, its price is {{f1}} related to yields as would be true with bond prices.</p>` +
+     wst(['As yields on Preferred Shares, K<sub>p</sub>, …','… the effect on the price of the Preferred Shares, P<sub>p</sub>, will be to'],[['increase','{{f2}}'],['decrease','{{f3}}']]),
+   f:[{l:'Price as yields decline',a:'increase',choice:['increase','decrease']},{l:'Relationship to yields',a:'inversely',choice:['directly','inversely']},{l:'Yields increase: price will',a:'decrease',choice:['increase','decrease']},{l:'Yields decrease: price will',a:'increase',choice:['increase','decrease']}],
+   s:L('Answer','The price will increase as yields decline: it is inversely related to yields, as with bond prices')+L('Why','K<sub>p</sub> is the denominator of P<sub>p</sub> = D<sub>p</sub> ÷ K<sub>p</sub>, so a smaller K<sub>p</sub> gives a larger price')}
+ ]},
+{id:'eq-b2y', w:11, t:'B2Y Solutions: yield on preferred shares paid quarterly', src:'ICQ Module 11, question similar to Problem 24',
+ g:`<p>B2Y Solutions has <b>preferred shares</b> outstanding that pay an annual dividend of $3, <b>payable quarterly</b>. Each has a price of $75.00. What is the required rate of return (yield) on the preferred stock?</p><p>Students may calculate the yield one of two methods.</p>`,
+ parts:[
+  {q:'Method 1: Calculate the Annual Dividend, and then the Annual Dividend Yield', gq:calc(['D<sub>ANNUAL</sub> = $3.00','K<sub>p</sub> = D<sub>p</sub> ÷ P<sub>p</sub> = $____ ÷ $____ = {{f0}}','K<sub>p</sub> = 0.____ × 100% = {{f1}}']),
+   f:[{l:'Kp as a decimal',a:0.04,tol:.0005},{l:'Kp (annual yield)',a:4,u:'%',tol:.006}],
+   s:L('Calculation','K<sub>p</sub> = $3.00 ÷ $75.00 = 0.0400 × 100% = 4.00%')},
+  {q:'Method 2: Calculate the Quarterly Dividend Yield, and then convert to an Annual basis', gq:calc(['D<sub>QUARTERLY</sub> = $3.00 ÷ 4 quarters = $0.75 per quarter','K<sub>p</sub> = D<sub>p</sub> ÷ P<sub>p</sub> = $____ ÷ $____ = {{f0}}','K<sub>p</sub> = 0.____ × 4 quarters/year × 100% = {{f1}}']),
+   f:[{l:'Quarterly yield as a decimal',a:0.01,tol:.0005},{l:'Kp (annual yield)',a:4,u:'%',tol:.006}],
+   s:L('Calculation','K<sub>p</sub> = $0.75 ÷ $75.00 = 0.0100 per quarter; 0.0100 × 4 quarters/year × 100% = 4.00%')+'<p class="note">Both methods give 4.00%: the yield is the same whether the $3 arrives once a year or in four $0.75 pieces.</p>'}
+ ]},
+{id:'eq-husky', w:11, t:'Husky Kennels: common share price with a quarterly dividend', src:'ICQ Module 11, question similar to Problem 27',
+ g:`<p>Husky Kennels will pay a <b>quarterly common share dividend</b> of $0.20 at the <b>end of the next quarter</b>. The required return on common shares is 8 percent and the firm has a constant growth rate of 3 percent. Compute the price of a common share of Husky.</p><p class="note">The $0.20 dividend is paid “at the end of the next quarter”, so this is the next period’s dividend D<sub>1</sub>, not the current dividend D<sub>0</sub>. It is paid quarterly, so the Annual Dividend = $0.20 × 4 quarters per year.</p>`,
+ parts:[
+  {q:'Method 1: Calculate the Annual Dividend, and then the Price', gq:calc(['Annual Dividend = $0.20 × 4 quarters per year = {{f0}} per year','P<sub>0</sub> = D<sub>1 ANNUAL</sub> ÷ ( K<sub>e</sub> − g ) = ( $____ × 4 ) ÷ ( 0.____ − 0.____ ) = $____ ÷ 0.____ = {{f1}}']),
+   f:[{l:'Annual dividend D1',a:0.80,u:'$',tol:.01},{l:'Share price P0',a:16,u:'$',tol:.01}],
+   s:L('Calculation','P<sub>0</sub> = ( $0.20 × 4 ) ÷ ( 0.08 − 0.03 ) = $0.80 ÷ 0.05 = $16.00')},
+  {q:'Method 2: Convert the Annual Growth Rate to Quarterly, then convert the Annual Required Return (K<sub>e</sub>) to Quarterly, and then calculate the Price',
+   gq:calc(['P<sub>0</sub> = D<sub>1 QUARTERLY</sub> ÷ ( K<sub>e QUARTERLY</sub> − g<sub>QUARTERLY</sub> )','= $____ ÷ ( 0.____ ÷ 4 − 0.____ ÷ 4 ) = $____ ÷ ( {{f0}} − {{f1}} ) = $____ ÷ 0.____ = {{f2}}']),
+   f:[{l:'Ke per quarter',a:2,u:'%',tol:.006},{l:'g per quarter',a:0.75,u:'%',tol:.006},{l:'Share price P0',a:16,u:'$',tol:.01}],
+   s:L('Quarterly rates','K<sub>e</sub> = 8% ÷ 4 = 2% = 0.02; g = 3% ÷ 4 = 0.75% = 0.0075')+L('Calculation','P<sub>0</sub> = $0.20 ÷ ( 0.02 − 0.0075 ) = $0.20 ÷ 0.0125 = $16.00')+'<p class="note">Keep the dividend, the return and the growth rate in the same period: all annual, or all quarterly.</p>'}
+ ]},
+{id:'eq-friedman', w:11, t:'Problem 28: Friedman Steel, constant growth', src:'ICQ Module 11, Problem 28',
+ g:`<p>Friedman Steel Company will pay a dividend of $1.50 per share in the next 12 months (D<sub>1</sub>). The required rate of return (K<sub>e</sub>) is 10 percent and the constant growth rate is 5 percent.</p><p>a. Compute P<sub>0</sub>. <i>(For the remaining questions in this problem, all variables remain the same except the one specifically changed. Each question is independent of the others.)</i> b. Assume K<sub>e</sub>, the required rate of return, goes up to 12 percent, what will be the new value of P<sub>0</sub>? c. Assume the growth rate (g) goes up to 7 percent, what will be the new value of P<sub>0</sub>? d. Assume D<sub>1</sub> is $2, what will be the new value of P<sub>0</sub>?</p>`,
+ parts:[
+  {q:'(a) original data', gq:calc(['P<sub>0</sub> = D<sub>1</sub> ÷ ( K<sub>e</sub> − g ) = $____ ÷ ( 0.____ − 0.____ ) = $____ ÷ 0.____ = {{f0}}']), f:[{l:'P0',a:30,u:'$',tol:.01}],
+   s:L('Calculation','$1.50 ÷ ( 0.10 − 0.05 ) = $1.50 ÷ 0.05 = $30.00')},
+  {q:'(b) original data; ➔ change K<sub>e</sub> = 12%', gq:calc(['P<sub>0</sub> = D<sub>1</sub> ÷ ( K<sub>e</sub> − g ) = $____ ÷ ( 0.____ − 0.____ ) = $____ ÷ 0.____ = {{f0}}']), f:[{l:'P0',a:21.43,u:'$',tol:.01}],
+   s:L('Calculation','$1.50 ÷ ( 0.12 − 0.05 ) = $1.50 ÷ 0.07 = $21.43')},
+  {q:'(c) original data; ➔ change g = 7%', gq:calc(['P<sub>0</sub> = D<sub>1</sub> ÷ ( K<sub>e</sub> − g ) = $____ ÷ ( 0.____ − 0.____ ) = $____ ÷ 0.____ = {{f0}}']), f:[{l:'P0',a:50,u:'$',tol:.01}],
+   s:L('Calculation','$1.50 ÷ ( 0.10 − 0.07 ) = $1.50 ÷ 0.03 = $50.00')},
+  {q:'(d) original data; ➔ change D<sub>1</sub> = $2.00/year', gq:calc(['P<sub>0</sub> = D<sub>1</sub> ÷ ( K<sub>e</sub> − g ) = $____ ÷ ( 0.____ − 0.____ ) = $____ ÷ 0.____ = {{f0}}']), f:[{l:'P0',a:40,u:'$',tol:.01}],
+   s:L('Calculation','$2.00 ÷ ( 0.10 − 0.05 ) = $2.00 ÷ 0.05 = $40.00')},
+  {q:'Summary of the effects on Price per Common Share',
+   gq:wst(['','Dividend amount (D)','Growth rate of dividends (g)','Rate of Return, or “Yield” (K<sub>e</sub>)','','Price per Common Share (P<sub>0</sub>)'],[
+     ['<i>if</i>','{{f0}}','{{f1}}','{{f2}}','<i>then</i>','<b style="color:#1F8A4C">▲ P<sub>0</sub> share price up</b>'],
+     ['<i>if</i>','{{f3}}','{{f4}}','{{f5}}','<i>then</i>','<b style="color:#D23B2B">▼ P<sub>0</sub> share price down</b>']]),
+   f:[{l:'P0 up: dividend',a:'increases',choice:['increases','decreases']},{l:'P0 up: growth rate',a:'increases',choice:['increases','decreases']},{l:'P0 up: Ke',a:'decreases',choice:['increases','decreases']},
+      {l:'P0 down: dividend',a:'decreases',choice:['increases','decreases']},{l:'P0 down: growth rate',a:'decreases',choice:['increases','decreases']},{l:'P0 down: Ke',a:'increases',choice:['increases','decreases']}],
+   s:L('Price goes up','when D increases (d: $40), g increases (c: $50) or K<sub>e</sub> decreases')+L('Price goes down','when D decreases, g decreases or K<sub>e</sub> increases (b: $21.43)')+'<p class="note">D and g sit on the top of the formula (g reduces the bottom), K<sub>e</sub> sits on the bottom.</p>'}
+ ]},
+{id:'eq-freudian', w:11, t:'Problem 32: Freudian Slips, required rate of return', src:'ICQ Module 11, Problem 32',
+ g:`<p>Freudian Slips has just paid a dividend of $2.12 for the year and it is expected to grow at 6 percent per year. With a current share price of $54.50, what is Freudian's required (expected) rate of return?</p><ul><li>The current dividend of $2.12 must be increased by the growth rate to get D<sub>1</sub>.</li><li>The current dividend today is the current period (time = 0) is D<sub>0</sub>.</li><li>The dividend in the next period (time = 1) is D<sub>1</sub>.</li></ul>`,
+ parts:[
+  {q:'Step 1: grow the dividend to D<sub>1</sub>', gq:calc(['D<sub>1</sub> = D<sub>0</sub> × ( 1 + Expected Growth rate of dividends )','D<sub>1</sub> = $________ × ( 1 + 0.____ ) = {{f0}}']), f:[{l:'D1',a:2.2472,u:'$',tol:.005}],
+   s:L('Calculation','D<sub>1</sub> = $2.12 × 1.06 = $2.2472')},
+  {q:'Step 2: use D<sub>1</sub> in the equation for required return on equity', gq:calc(['K<sub>e</sub> = D<sub>1</sub> ÷ P<sub>0</sub> + g','K<sub>e</sub> = $______ ÷ $______ + 0.____','K<sub>e</sub> = {{f0}} + 0.____ = 0.______','K<sub>e</sub> = 0.______ × 100% = {{f1}}']),
+   f:[{l:'Dividend yield D1 ÷ P0 (decimal)',a:0.0412,tol:.0002},{l:'Ke',a:10.12,u:'%',tol:.006}],
+   s:L('Dividend yield','$2.2472 ÷ $54.50 = 0.0412')+L('K<sub>e</sub>','0.0412 + 0.06 = 0.1012 = 10.12%')+'<p class="note">Using D<sub>0</sub> ($2.12) by mistake gives 9.89%. The formula needs next year’s dividend.</p>'}
+ ]},
+{id:'eq-p35', w:11, t:'Problem 35: required return and what moves it', src:'ICQ Module 11, Problem 35',
+ g:`<p>A firm pays a $1.50 dividend at the end of year one. It has a share price of $60 (P<sub>0</sub>) and a constant growth rate (g) of 9 percent.</p><p>a. Compute the required (expected) rate of return (K<sub>e</sub>). Also indicate whether each of the following changes would make the required rate of return (K<sub>e</sub>) go up or down. <i>(In each question below, assume only one variable changes at a time. No actual numbers are necessary.)</i> b. The dividend payment increases. c. The expected growth rate increases. d. The stock price increases.</p>`,
+ parts:[
+  {q:'(a) Required rate of return', gq:calc(['K<sub>e</sub> = D<sub>1</sub> ÷ P<sub>0</sub> + g = $____ ÷ $____ + 0.____ = 0.____ + 0.____ = 0.____ = {{f0}}']), f:[{l:'Ke',a:11.5,u:'%',tol:.006}],
+   s:L('Calculation','K<sub>e</sub> = $1.50 ÷ $60 + 0.09 = 0.025 + 0.09 = 0.115 = 11.50%')},
+  {q:'(b)–(d) Increase or decrease?',
+   gq:wst(['Problem part','Increase or Decrease?','Effect on the required rate of return on equity, K<sub>e</sub>'],[
+     ['(b) The dividend payment increases','the dividend yield (D<sub>1</sub>/P<sub>0</sub>) will {{f0}}','{{f1}}'],
+     ['(c) The expected growth rate increases','the growth rate (g) will <b><i>increase</i></b>','{{f2}}'],
+     ['(d) The stock price increases','the dividend yield (D<sub>1</sub>/P<sub>0</sub>) will {{f3}}','{{f4}}']]),
+   f:[{l:'(b) dividend yield will',a:'increase',choice:['increase','decrease']},{l:'(b) effect on Ke',a:'Ke goes up',choice:['Ke goes up','Ke goes down']},{l:'(c) effect on Ke',a:'Ke goes up',choice:['Ke goes up','Ke goes down']},{l:'(d) dividend yield will',a:'decrease',choice:['increase','decrease']},{l:'(d) effect on Ke',a:'Ke goes down',choice:['Ke goes up','Ke goes down']}],
+   s:L('(b)','Higher D<sub>1</sub> raises D<sub>1</sub>/P<sub>0</sub>, so K<sub>e</sub> goes up')+L('(c)','Higher g is added directly, so K<sub>e</sub> goes up')+L('(d)','Higher P<sub>0</sub> lowers D<sub>1</sub>/P<sub>0</sub>, so K<sub>e</sub> goes down')}
+ ]},
+{id:'eq-surgical', w:11, tbl:'B', t:'Problem 10B-1: Surgical Supplies, supernormal growth', src:'ICQ Module 11, Problem 10B-1 (from Appendix B)',
+ g:`<p>Surgical Supplies Corporation paid a dividend of $1.12 over the last 12 months. The dividend is expected to grow at a rate of 25 percent over the next three years (supernormal growth). It will then grow at a normal, constant rate of 7 percent for the foreseeable future. The required rate of return is 12 percent (which will also serve as the discount rate).</p>
+<p>a. Compute the anticipated value of the dividends for the next three years (D<sub>1</sub>, D<sub>2</sub>, and D<sub>3</sub>). b. Discount each of these dividends back to the present at a discount rate of 12 percent and then sum them. c. Compute the price of the stock at the end of the third year (P<sub>3</sub>). d. After you have computed P<sub>3</sub>, discount it back to the present at a discount rate of 12 percent for three years. e. Add together the answers in parts (b) and (d) to get the current value of the stock.</p>` + tl(['P<sub>0</sub> = ?','D<sub>1</sub>','D<sub>2</sub>','D<sub>3</sub> + P<sub>3</sub>']),
+ parts:[
+  {q:'(a) Calculate D<sub>1</sub>, D<sub>2</sub> and D<sub>3</sub> amounts in the future (same answers, 2 different methods)',
+   gq:wst(['D<sub>0</sub> is the Current Dividend = $1.12 per share','Grow each year’s dividend by the Super-normal growth rate = 25%','','Or: D<sub>0</sub> × (1.25)<sup>n</sup>, using the super-normal growth rate = 25% and the exponent is the number of years'],[
+     ['<b>D<sub>1</sub></b>','D<sub>0</sub> × (1.25) = $1.12 × 1.25 =','{{f0}}','$1.12 × (1.25)<sup>1</sup> = $_____'],
+     ['<b>D<sub>2</sub></b>','D<sub>1</sub> × (1.25) = $_____ × 1.25 =','{{f1}}','$1.12 × (1.25)<sup>2</sup> = $_____'],
+     ['<b>D<sub>3</sub></b>','D<sub>2</sub> × (1.25) = $_____ × 1.25 =','{{f2}}','$1.12 × (1.25)<sup>3</sup> = $_____']]),
+   f:[{l:'D1',a:1.40,u:'$',tol:.01},{l:'D2',a:1.75,u:'$',tol:.01},{l:'D3',a:2.19,u:'$',tol:.01}],
+   s:L('D<sub>1</sub>','$1.12 × 1.25 = $1.40')+L('D<sub>2</sub>','$1.40 × 1.25 = $1.75')+L('D<sub>3</sub>','$1.75 × 1.25 = $2.1875 ≈ $2.19')},
+  {q:'(b) Discount each dividend back to the present at 12% (Appendix B, Present Value of $1) and sum them',
+   gq:wst(['n','Payment','×',mathify('PV Factor = 1 ÷ ( 1 + i )^n'),'=','Present Value “PV”'],[
+     ['1','$_____','×','0.893','=','{{f0}}'],['2','$_____','×','0.797','=','{{f1}}'],['3','$_____','×','0.712','=','{{f2}}'],['','','','PV at time = 0','','{{f3}}']],[3]),
+   f:[{l:'PV of D1',a:1.25,u:'$',tol:.01},{l:'PV of D2',a:1.39475,u:'$',tol:.006},{l:'PV of D3',a:1.5575,u:'$',tol:.006},{l:'PV of the three dividends',a:4.20,u:'$',tol:.01}],
+   s:L('Year 1','$1.40 × 0.893 = $1.25')+L('Year 2','$1.75 × 0.797 = $1.39')+L('Year 3','$2.1875 × 0.712 = $1.56')+L('Total','$1.25 + $1.39 + $1.56 = $4.20')},
+  {q:'(c) Calculate the Price P<sub>3</sub> at year 3 by valuing the normal growth from years 4 to infinity',
+   gq:calc(['Normal growth rate of 7% starts with D<sub>4</sub>:','D<sub>4</sub> = D<sub>3</sub> × ( 1.07 ) = $_____ × 1.07 = {{f0}}','P<sub>3</sub> = D<sub>4</sub> ÷ ( K<sub>e</sub> − g ) = $_____ ÷ ( 0.____ − 0.____ ) = $_____ ÷ 0.____ = {{f1}}']),
+   f:[{l:'D4',a:2.34,u:'$',tol:.01},{l:'P3',a:46.81,u:'$',tol:.02}],
+   s:L('D<sub>4</sub>','$2.1875 × 1.07 = $2.34')+L('P<sub>3</sub>','$2.340625 ÷ ( 0.12 − 0.07 ) = $2.340625 ÷ 0.05 = $46.81')+'<p class="note">P<sub>3</sub> is the constant growth formula moved forward 3 years; it uses D<sub>4</sub>, the first dividend at the normal 7% rate.</p>'},
+  {q:'(d) Calculate the Present Value of P<sub>3</sub> discounted back to P<sub>0</sub> (i.e. today, time = 0)',
+   gq:wst(['n','Payment','×',mathify('PV Factor = 1 ÷ ( 1 + i )^n'),'=','Present Value “PV”'],[['3','$_____','×','0.712','=','{{f0}}']]),
+   f:[{l:'PV of P3',a:33.33,u:'$',tol:.02}],
+   s:L('Calculation','$46.81 × 0.712 = $33.33 (Appendix B, n = 3, 12%)')},
+  {q:'(e) Combine the Present Value of D<sub>1</sub>, D<sub>2</sub> and D<sub>3</sub> with the Present Value of the price of the stock in year 3 (P<sub>3</sub>)',
+   gq:wst(['',''],[['Present Value of years 1, 2 and 3 dividend cash flows','$____'],['Present Value of the share price in year 3 (P<sub>3</sub>)','+ $____'],['Present Value of above = Share Price today (P<sub>0</sub>)','{{f0}}']],[2]),
+   f:[{l:'Share price today P0',a:37.53,u:'$',tol:.02}],
+   s:L('Total','$4.20 + $33.33 = $37.53')+'<p class="note">Rounding each step to the cent can give $37.52; both are fine.</p>'}
  ]}
+
 
 
 
@@ -1950,7 +2078,17 @@ const FX = {
  bond_pv1:['Value today of one future cash flow','PV = CF ÷ ( 1 + i )^n'],
  bond_rel:['Price and yield move in opposite directions','Yield below the coupon rate: price above $1,000 (premium)<br>Yield equal to the coupon rate: price of $1,000 (par)<br>Yield above the coupon rate: price below $1,000 (discount)'],
  bond_req:['Required rate of return (yield)','Required return = Real rate of return + Inflation premium + Risk premium'],
- bond_ytm:['Approximate yield to maturity','Y′ = ( Annual interest payment + ( Principal payment − Price of the bond ) ÷ Number of years to maturity ) ÷ ( 0.6 ( Price of the bond ) + 0.4 ( Principal payment ) )']
+ bond_ytm:['Approximate yield to maturity','Y′ = ( Annual interest payment + ( Principal payment − Price of the bond ) ÷ Number of years to maturity ) ÷ ( 0.6 ( Price of the bond ) + 0.4 ( Principal payment ) )'],
+ pref_value:['Value of preferred stock','P<sub>p</sub> = D<sub>p</sub> ÷ K<sub>p</sub><br>where D<sub>p</sub> = annual preferred dividend, K<sub>p</sub> = required rate of return (yield)'],
+ pref_yield:['Yield on preferred stock','K<sub>p</sub> = D<sub>p</sub> ÷ P<sub>p</sub><br>Paid quarterly: K<sub>p</sub> = ( D<sub>QUARTERLY</sub> ÷ P<sub>p</sub> ) × 4'],
+ cs_growth:['Common stock, constant growth in dividends','P<sub>0</sub> = D<sub>1</sub> ÷ ( K<sub>e</sub> − g )<br>where D<sub>1</sub> = next period’s dividend, K<sub>e</sub> = required rate of return, g = constant growth rate'],
+ cs_nogrowth:['Common stock, no growth in dividends','P<sub>0</sub> = D<sub>0</sub> ÷ K<sub>e</sub> (valued like preferred stock)'],
+ cs_d1:['Next period’s dividend','D<sub>1</sub> = D<sub>0</sub> × ( 1 + g )'],
+ cs_ke:['Required rate of return on common stock','K<sub>e</sub> = D<sub>1</sub> ÷ P<sub>0</sub> + g<br>dividend yield plus growth rate'],
+ cs_quarterly:['Quarterly dividends','K<sub>e QUARTERLY</sub> = K<sub>e</sub> ÷ 4<br>g<sub>QUARTERLY</sub> = g ÷ 4<br>P<sub>0</sub> = D<sub>1 QUARTERLY</sub> ÷ ( K<sub>e QUARTERLY</sub> − g<sub>QUARTERLY</sub> )'],
+ cs_drivers:['What moves the share price','Higher D, higher g or lower K<sub>e</sub>: P<sub>0</sub> goes up<br>Lower D, lower g or higher K<sub>e</sub>: P<sub>0</sub> goes down'],
+ cs_super:['Supernormal growth','D<sub>t</sub> = D<sub>0</sub> × ( 1 + g<sub>s</sub> )^t; during the supernormal years<br>P<sub>n</sub> = D<sub>n+1</sub> ÷ ( K<sub>e</sub> − g ); the price when normal growth starts<br>P<sub>0</sub> = PV of D<sub>1</sub> … D<sub>n</sub> + PV of P<sub>n</sub>; each discounted with Appendix B'],
+ pe_ratio:['Price-earnings (P/E) ratio','P<sub>0</sub> = P/E ratio × EPS (earnings per share)']
 };
 const FXMAP = {
  'kramer-val':[['eac','eps'],['dps','payout','pe','dy']],
@@ -2061,7 +2199,14 @@ const FXMAP = {
  'bond-quiz-martin':[['bond_req','bond_semi'],['bond_price','bond_rel']],
  'bond-quiz-25000':[['bond_price','bond_coupon']],
  'bond-quiz-tincan':[['bond_price','bond_rel'],['bond_price','bond_rel'],['bond_price','bond_rel']],
- 'bond-quiz-midland':[['bond_price','bond_rel'],['bond_price','bond_rel'],['bond_price','bond_rel']]
+ 'bond-quiz-midland':[['bond_price','bond_rel'],['bond_price','bond_rel'],['bond_price','bond_rel']],
+ 'eq-xtech':[['pref_value'],['pref_value'],['pref_value']],
+ 'eq-b2y':[['pref_yield'],['pref_yield']],
+ 'eq-husky':[['cs_growth'],['cs_quarterly']],
+ 'eq-friedman':[['cs_growth'],['cs_growth'],['cs_growth'],['cs_growth'],['cs_drivers']],
+ 'eq-freudian':[['cs_d1'],['cs_ke']],
+ 'eq-p35':[['cs_ke'],['cs_ke']],
+ 'eq-surgical':[['cs_super'],['cs_super','tvm_pv'],['cs_super','cs_growth'],['tvm_pv'],['cs_super']]
 };
 const fxHTML = (p,pi) => ((FXMAP[p.id]||[])[pi]||[]).map(k=>L(FX[k][0],FX[k][1])).join('');
 
@@ -2071,7 +2216,7 @@ let store = {};
 try{ store = JSON.parse(localStorage.getItem(KEY)||'{}') || {}; }catch(e){ store = {}; }
 const setSync = t => { const el=document.getElementById('sync'); if(el) el.textContent=t; };
 const save = ()=>{ try{ localStorage.setItem(KEY, JSON.stringify(store)); }catch(e){} };
-const st = { mode:'week', week:TESTS[CUR_TEST].weeks[0], test:CUR_TEST, idx:{2:0,3:0,4:0,5:0,6:0,7:0,8:0,9:0,10:0}, mixWeeks:new Set(WEEK_NUMS), mixOrder:[], mixPos:0, flagOnly:false };
+const st = { mode:'week', week:TESTS[CUR_TEST].weeks[0], test:CUR_TEST, idx:{2:0,3:0,4:0,5:0,6:0,7:0,8:0,9:0,10:0,11:0}, mixWeeks:new Set(WEEK_NUMS), mixOrder:[], mixPos:0, flagOnly:false };
 const isFlagged = p => !!(store._flags && store._flags[p.id]);
 const flagCount = () => P.filter(isFlagged).length;
 const getNote = p => (store._notes && store._notes[p.id]) || '';
@@ -2121,7 +2266,7 @@ function isRight(f, raw){
 const fmt = f => {
   if(f.choice) return f.a;
   const a=f.a, abs=Math.abs(a);
-  let s = f.u==='f' ? abs.toFixed(3) : (abs>=1000 ? abs.toLocaleString('en-US',(f.u==='$'&&abs%1>.004)?{minimumFractionDigits:2,maximumFractionDigits:2}:{maximumFractionDigits:0}) : String(+abs.toFixed(2)));
+  let s = f.u==='f' ? abs.toFixed(3) : (abs>=1000 ? abs.toLocaleString('en-US',(f.u==='$'&&abs%1>.004)?{minimumFractionDigits:2,maximumFractionDigits:2}:{maximumFractionDigits:0}) : String(+abs.toFixed((!f.u&&abs<1)?4:2)));
   if(f.u==='$'||f.u==='$M') s='$'+s;
   if(f.u==='$M') s+=' million';
   if(f.u==='%') s+='%';

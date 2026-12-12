@@ -1940,21 +1940,80 @@ const P = [
   {q:'(b) Discount each dividend back to the present at 12% (Appendix B, Present Value of $1) and sum them',
    gq:wst(['n','Payment','×',mathify('PV Factor = 1 ÷ ( 1 + i )^n'),'=','Present Value “PV”'],[
      ['1','$_____','×','0.893','=','{{f0}}'],['2','$_____','×','0.797','=','{{f1}}'],['3','$_____','×','0.712','=','{{f2}}'],['','','','PV at time = 0','','{{f3}}']],[3]),
-   f:[{l:'PV of D1',a:1.25,u:'$',tol:.01},{l:'PV of D2',a:1.39475,u:'$',tol:.006},{l:'PV of D3',a:1.5575,u:'$',tol:.006},{l:'PV of the three dividends',a:4.20,u:'$',tol:.01}],
-   s:L('Year 1','$1.40 × 0.893 = $1.25')+L('Year 2','$1.75 × 0.797 = $1.39')+L('Year 3','$2.1875 × 0.712 = $1.56')+L('Total','$1.25 + $1.39 + $1.56 = $4.20')},
+   f:[{l:'PV of D1',a:1.25,u:'$',tol:.01},{l:'PV of D2',a:1.40,u:'$',tol:.011},{l:'PV of D3',a:1.56,u:'$',tol:.01},{l:'PV of the three dividends',a:4.21,u:'$',tol:.015}],
+   s:L('Year 1','$1.40 × 0.893 = $1.25')+L('Year 2','$1.75 × 0.797 = $1.40 (rounded)')+L('Year 3','$2.19 × 0.712 = $1.56')+L('Total','$1.25 + $1.40 + $1.56 = $4.21')},
   {q:'(c) Calculate the Price P<sub>3</sub> at year 3 by valuing the normal growth from years 4 to infinity',
    gq:calc(['Normal growth rate of 7% starts with D<sub>4</sub>:','D<sub>4</sub> = D<sub>3</sub> × ( 1.07 ) = $_____ × 1.07 = {{f0}}','P<sub>3</sub> = D<sub>4</sub> ÷ ( K<sub>e</sub> − g ) = $_____ ÷ ( 0.____ − 0.____ ) = $_____ ÷ 0.____ = {{f1}}']),
-   f:[{l:'D4',a:2.34,u:'$',tol:.01},{l:'P3',a:46.81,u:'$',tol:.02}],
-   s:L('D<sub>4</sub>','$2.1875 × 1.07 = $2.34')+L('P<sub>3</sub>','$2.340625 ÷ ( 0.12 − 0.07 ) = $2.340625 ÷ 0.05 = $46.81')+'<p class="note">P<sub>3</sub> is the constant growth formula moved forward 3 years; it uses D<sub>4</sub>, the first dividend at the normal 7% rate.</p>'},
+   f:[{l:'D4',a:2.34,u:'$',tol:.01},{l:'P3',a:46.80,u:'$',tol:.02}],
+   s:L('D<sub>4</sub>','$2.19 × 1.07 = $2.34')+L('P<sub>3</sub>','$2.34 ÷ ( 0.12 − 0.07 ) = $2.34 ÷ 0.05 = $46.80')+'<p class="note">P<sub>3</sub> is the constant growth formula moved forward 3 years; it uses D<sub>4</sub>, the first dividend at the normal 7% rate.</p>'},
   {q:'(d) Calculate the Present Value of P<sub>3</sub> discounted back to P<sub>0</sub> (i.e. today, time = 0)',
    gq:wst(['n','Payment','×',mathify('PV Factor = 1 ÷ ( 1 + i )^n'),'=','Present Value “PV”'],[['3','$_____','×','0.712','=','{{f0}}']]),
-   f:[{l:'PV of P3',a:33.33,u:'$',tol:.02}],
-   s:L('Calculation','$46.81 × 0.712 = $33.33 (Appendix B, n = 3, 12%)')},
+   f:[{l:'PV of P3',a:33.31,u:'$',tol:.025}],
+   s:L('Calculation','$46.80 × 0.712 = $33.31 (rounded; Appendix B, n = 3, 12%)')},
   {q:'(e) Combine the Present Value of D<sub>1</sub>, D<sub>2</sub> and D<sub>3</sub> with the Present Value of the price of the stock in year 3 (P<sub>3</sub>)',
    gq:wst(['',''],[['Present Value of years 1, 2 and 3 dividend cash flows','$____'],['Present Value of the share price in year 3 (P<sub>3</sub>)','+ $____'],['Present Value of above = Share Price today (P<sub>0</sub>)','{{f0}}']],[2]),
-   f:[{l:'Share price today P0',a:37.53,u:'$',tol:.02}],
-   s:L('Total','$4.20 + $33.33 = $37.53')+'<p class="note">Rounding each step to the cent can give $37.52; both are fine.</p>'}
+   f:[{l:'Share price today P0',a:37.52,u:'$',tol:.015}],
+   s:L('Total','$4.21 + $33.31 = $37.52')+'<p class="note">Carrying unrounded figures through gives $37.53; both are accepted.</p>'}
+ ]},
+{id:'eq-pe', w:11, t:'Price-earnings (P/E) ratio: ABC and DEF', src:'Module 11 slides (LO-5)',
+ g:`<p><b>P/E ratio:</b> a multiplier applied to current earnings to determine the value of a share of stock in the market. It is influenced by earnings and sales growth of the firm, risk (or volatility in performance), the debt-equity structure of the firm, dividend policy, quality of management, and other factors.</p>` +
+  tb(['Company','Market price per share','Earnings','Number of shares'],[['ABC Company','$10 per share','$2,000,000','2,000,000 shares'],['DEF Company','$30 per share','$500,000','500,000 shares']]),
+ parts:[
+  {q:'Compute each company’s EPS and P/E ratio', gq:calc(['P/E ratio = Market Price Per Share ÷ Earnings Per Share','ABC: EPS = $2,000,000 ÷ 2,000,000 shares = {{f0}}; P/E = $10 ÷ $_____ = {{f1}}','DEF: EPS = $500,000 ÷ 500,000 shares = {{f2}}; P/E = $30 ÷ $_____ = {{f3}}']),
+   f:[{l:'ABC EPS',a:1,u:'$',tol:.01},{l:'ABC P/E ratio',a:10,u:'x',tol:.01},{l:'DEF EPS',a:1,u:'$',tol:.01},{l:'DEF P/E ratio',a:30,u:'x',tol:.01}],
+   s:L('ABC','EPS = $1.00; P/E = $10 ÷ $1.00 = 10×')+L('DEF','EPS = $1.00; P/E = $30 ÷ $1.00 = 30×')+'<p class="note">Same $1.00 of earnings per share, priced at 10 times vs 30 times: the market expects more from DEF.</p>'},
+  {q:'High vs. low P/E ratios', gq:wst(['','A stock with a low P/E ratio (ABC)','A stock with a high P/E ratio (DEF)'],[
+     ['Expectations for the future of the company','{{f0}}','{{f1}}'],
+     ['Often called a','{{f2}}','{{f3}}']]),
+   f:[{l:'Low P/E: expectations',a:'relatively negative',choice:['relatively negative','relatively positive']},{l:'High P/E: expectations',a:'relatively positive',choice:['relatively negative','relatively positive']},{l:'Low P/E: often called a',a:'value stock',choice:['value stock','growth stock']},{l:'High P/E: often called a',a:'growth stock',choice:['value stock','growth stock']}],
+   s:L('Low P/E','Relatively negative expectations; may suggest the stock is a better value or buy; often called a “value stock”')+L('High P/E','Relatively positive expectations; the stock is more expensive relative to earnings; typically a successful and fast-growing company; often called a “growth stock”')}
+ ]},
+{id:'eq-quiz-ninja', w:11, tbl:'B', t:'Ninja Co.: supernormal growth, then 6% forever', src:'Connect quiz, Module 11',
+ g:`<p>Ninja Co. will pay a dividend of $5.00, which will increase by 9 percent each year over the following three years and then grow at an annual rate of 6 percent forever. You expect a 16 percent return on your invested capital.</p><p>What price would you pay for a share in this company? Do not round “PV factor” and other intermediate calculations. Round the final answer to 2 decimal places.</p>` + tl(['P<sub>0</sub> = ?','D<sub>1</sub> = $5.00','D<sub>2</sub>','D<sub>3</sub>','D<sub>4</sub> + P<sub>4</sub>']) +
+  `<p class="note">“Will pay” makes $5.00 next year’s dividend, D<sub>1</sub>. The 9% growth then applies to the following three years (D<sub>2</sub>, D<sub>3</sub>, D<sub>4</sub>), and 6% growth starts with D<sub>5</sub>.</p>`,
+ parts:[
+  {q:'Step 1: dividends during the 9% growth years', gq:calc(['D<sub>2</sub> = $5.00 × 1.09 = {{f0}}','D<sub>3</sub> = D<sub>2</sub> × 1.09 = {{f1}}','D<sub>4</sub> = D<sub>3</sub> × 1.09 = {{f2}}']),
+   f:[{l:'D2',a:5.45,u:'$',tol:.005},{l:'D3',a:5.9405,u:'$',tol:.005},{l:'D4',a:6.475145,u:'$',tol:.005}],
+   s:L('D<sub>2</sub>','$5.00 × 1.09 = $5.45')+L('D<sub>3</sub>','$5.45 × 1.09 = $5.9405')+L('D<sub>4</sub>','$5.9405 × 1.09 = $6.4751')},
+  {q:'Step 2: present value of D<sub>1</sub> to D<sub>4</sub> at 16% (PV factors not rounded)',
+   gq:wst(['n','Payment','×',mathify('PV Factor = 1 ÷ ( 1 + i )^n'),'=','Present Value “PV”'],[
+     ['1','$5.00','×','0.862069','=','$_____'],['2','$_____','×','0.743163','=','$_____'],['3','$_____','×','0.640658','=','$_____'],['4','$_____','×','0.552291','=','$_____'],['','','','PV at time = 0','','{{f0}}']],[4]),
+   f:[{l:'PV of D1 to D4',a:15.7426,u:'$',tol:.02}],
+   s:L('Year 1','$5.00 ÷ 1.16 = $4.3103')+L('Year 2','$5.45 ÷ 1.16<sup>2</sup> = $4.0502')+L('Year 3','$5.9405 ÷ 1.16<sup>3</sup> = $3.8058')+L('Year 4','$6.4751 ÷ 1.16<sup>4</sup> = $3.5762')+L('Total','$15.74')},
+  {q:'Step 3: price at the end of year 4, when 6% growth starts', gq:calc(['D<sub>5</sub> = D<sub>4</sub> × 1.06 = {{f0}}','P<sub>4</sub> = D<sub>5</sub> ÷ ( K<sub>e</sub> − g ) = $_____ ÷ ( 0.____ − 0.____ ) = {{f1}}','PV of P<sub>4</sub> = P<sub>4</sub> ÷ ( 1.16 )^4 = {{f2}}']),
+   f:[{l:'D5',a:6.86365,u:'$',tol:.005},{l:'P4',a:68.6365,u:'$',tol:.02},{l:'PV of P4',a:37.9073,u:'$',tol:.02}],
+   s:L('D<sub>5</sub>','$6.475145 × 1.06 = $6.8637')+L('P<sub>4</sub>','$6.8637 ÷ ( 0.16 − 0.06 ) = $68.64')+L('PV of P<sub>4</sub>','$68.6365 × 0.552291 = $37.91')},
+  {q:'Step 4: price you would pay today', gq:wst(['',''],[['Present Value of years 1 to 4 dividend cash flows','$____'],['Present Value of the share price in year 4 (P<sub>4</sub>)','+ $____'],['Share Price today (P<sub>0</sub>)','{{f0}}']],[2]),
+   f:[{l:'Price today',a:53.65,u:'$',tol:.01}],
+   s:L('Total','$15.7426 + $37.9073 = $53.65')+'<p class="note">If you read $5.00 as the dividend just paid (D<sub>0</sub>), the three 9% years become D<sub>1</sub> to D<sub>3</sub> and the price works out to $57.23. The wording “will pay” points to D<sub>1</sub> = $5.00.</p>'}
+ ]},
+{id:'eq-quiz-grandridge', w:11, t:'Grand Ridge Rodeo Arena: required return with a quarterly dividend', src:'Connect quiz, Module 11',
+ g:`<p>The Grand Ridge Rodeo Arena will pay a quarterly dividend of $0.80 at the end of the next quarter. It has common share price of $40.00 and a constant growth rate of 5 percent.</p><p>Compute the required rate of return. Round the final answer to 2 decimal places.</p>`,
+ parts:[
+  {q:'Required rate of return', gq:calc(['D<sub>1 ANNUAL</sub> = $0.80 × 4 quarters = {{f0}}','K<sub>e</sub> = D<sub>1</sub> ÷ P<sub>0</sub> + g = $_____ ÷ $_____ + 0.____ = 0.____ + 0.____ = {{f1}}']),
+   f:[{l:'Annual dividend D1',a:3.20,u:'$',tol:.01},{l:'Required rate of return',a:13,u:'%',tol:.006}],
+   s:L('Annual dividend','$0.80 × 4 = $3.20 (the required rate of return is annual)')+L('K<sub>e</sub>','$3.20 ÷ $40.00 + 0.05 = 0.08 + 0.05 = 0.13 = 13.00%')+'<p class="note">Using the quarterly $0.80 without converting gives 7.00%, a common slip.</p>'}
+ ]},
+{id:'eq-quiz-just-paid', w:11, t:'Common share that has just paid $2.25', src:'Connect quiz, Module 11',
+ g:`<p>What is the value of a common share that has just paid a dividend of $2.25, is expecting an indefinite annual growth rate of 5 percent, and requires a return of 17 percent based on perceived market risks? Do not round intermediate calculations. Round the final answer to 2 decimal places.</p>`,
+ parts:[
+  {q:'Value of a common share', gq:calc(['D<sub>1</sub> = D<sub>0</sub> × ( 1 + g ) = $_____ × 1.____ = {{f0}}','P<sub>0</sub> = D<sub>1</sub> ÷ ( K<sub>e</sub> − g ) = $_____ ÷ ( 0.____ − 0.____ ) = {{f1}}']),
+   f:[{l:'D1',a:2.3625,u:'$',tol:.005},{l:'Value of a common share',a:19.69,u:'$',tol:.01}],
+   s:L('D<sub>1</sub>','“Has just paid” means $2.25 is D<sub>0</sub>: $2.25 × 1.05 = $2.3625')+L('P<sub>0</sub>','$2.3625 ÷ ( 0.17 − 0.05 ) = $2.3625 ÷ 0.12 = $19.69')}
+ ]},
+{id:'eq-quiz-pref14', w:11, t:'Preferred share with a $3.00 dividend at a 14% yield', src:'Connect quiz, Module 11',
+ g:`<p>You have purchased a preferred share that promises a $3.00 dividend. If you expect a 14 percent yield, what price did you pay for the preferred? Round the final answer to 2 decimal places.</p>`,
+ parts:[
+  {q:'Price of preferred share', gq:calc(['P<sub>p</sub> = D<sub>p</sub> ÷ K<sub>p</sub> = $____ ÷ 0.____ = {{f0}}']), f:[{l:'Price of preferred share',a:21.43,u:'$',tol:.01}],
+   s:L('Calculation','$3.00 ÷ 0.14 = $21.43')}
+ ]},
+{id:'eq-quiz-cree', w:11, t:'Cree Dance Records: annual yield on preferred paid quarterly', src:'Connect quiz, Module 11',
+ g:`<p>Cree Dance Records has its preferred shares trading at $28 with an annual dividend of $1.12, paid out quarterly.</p><p>What is its annual yield? Do not round intermediate calculation.</p>`,
+ parts:[
+  {q:'Annual yield on preferred share', gq:calc(['K<sub>p</sub> = D<sub>p</sub> ÷ P<sub>p</sub> = $_____ ÷ $_____ = 0.____ = {{f0}}']), f:[{l:'Annual yield on preferred share',a:4,u:'%',tol:.006}],
+   s:L('Annual method','$1.12 ÷ $28 = 0.04 = 4.00%')+L('Quarterly method','$0.28 ÷ $28 = 0.01 per quarter × 4 = 4.00%')+'<p class="note">The dividend is already given as an annual amount, so “paid out quarterly” does not change the yield.</p>'}
  ]}
+
 
 
 
@@ -2088,7 +2147,7 @@ const FX = {
  cs_quarterly:['Quarterly dividends','K<sub>e QUARTERLY</sub> = K<sub>e</sub> ÷ 4<br>g<sub>QUARTERLY</sub> = g ÷ 4<br>P<sub>0</sub> = D<sub>1 QUARTERLY</sub> ÷ ( K<sub>e QUARTERLY</sub> − g<sub>QUARTERLY</sub> )'],
  cs_drivers:['What moves the share price','Higher D, higher g or lower K<sub>e</sub>: P<sub>0</sub> goes up<br>Lower D, lower g or higher K<sub>e</sub>: P<sub>0</sub> goes down'],
  cs_super:['Supernormal growth','D<sub>t</sub> = D<sub>0</sub> × ( 1 + g<sub>s</sub> )^t; during the supernormal years<br>P<sub>n</sub> = D<sub>n+1</sub> ÷ ( K<sub>e</sub> − g ); the price when normal growth starts<br>P<sub>0</sub> = PV of D<sub>1</sub> … D<sub>n</sub> + PV of P<sub>n</sub>; each discounted with Appendix B'],
- pe_ratio:['Price-earnings (P/E) ratio','P<sub>0</sub> = P/E ratio × EPS (earnings per share)']
+ pe_ratio:['Price-earnings (P/E) ratio','P/E ratio = Market Price Per Share ÷ Earnings Per Share<br>Value per share = P/E ratio × EPS<br>Low P/E: relatively negative expectations (“value stock”); high P/E: relatively positive expectations (“growth stock”)']
 };
 const FXMAP = {
  'kramer-val':[['eac','eps'],['dps','payout','pe','dy']],
@@ -2206,7 +2265,13 @@ const FXMAP = {
  'eq-friedman':[['cs_growth'],['cs_growth'],['cs_growth'],['cs_growth'],['cs_drivers']],
  'eq-freudian':[['cs_d1'],['cs_ke']],
  'eq-p35':[['cs_ke'],['cs_ke']],
- 'eq-surgical':[['cs_super'],['cs_super','tvm_pv'],['cs_super','cs_growth'],['tvm_pv'],['cs_super']]
+ 'eq-surgical':[['cs_super'],['cs_super','tvm_pv'],['cs_super','cs_growth'],['tvm_pv'],['cs_super']],
+ 'eq-pe':[['pe_ratio'],['pe_ratio']],
+ 'eq-quiz-ninja':[['cs_super'],['cs_super','tvm_pv'],['cs_growth','tvm_pv'],['cs_super']],
+ 'eq-quiz-grandridge':[['cs_ke','cs_quarterly']],
+ 'eq-quiz-just-paid':[['cs_d1','cs_growth']],
+ 'eq-quiz-pref14':[['pref_value']],
+ 'eq-quiz-cree':[['pref_yield']]
 };
 const fxHTML = (p,pi) => ((FXMAP[p.id]||[])[pi]||[]).map(k=>L(FX[k][0],FX[k][1])).join('');
 

@@ -2473,7 +2473,7 @@ function usedFields(p){
 }
 function problemHTML(p, ctx){
   const w=WEEKS[p.w];
-  let h=`<div class="phead"><span class="tag">${w.name}: ${w.topic}</span><span class="src">${p.src}</span>${p.extra?'<span class="xtag">Not on the midterm</span>':''}<button class="flag notebtn" data-notebtn aria-expanded="${!!getNote(p)}">\u270E ${getNote(p)?'My note':'Add note'}</button><button class="flag" data-flag aria-pressed="${isFlagged(p)}">${isFlagged(p)?'\u2691 Marked for review':'\u2690 Review again later'}</button></div><h2>${p.t}</h2>`;
+  let h=`<div class="phead"><span class="tag">${w.name}: ${w.topic}</span><span class="src">${p.src}</span>${p.extra?'<span class="xtag">Not on the midterm</span>':''}<button class="flag notebtn" data-notebtn aria-expanded="${!!getNote(p)}">\u270E ${getNote(p)?'My note':'Add note'}</button><button class="flag" data-flag aria-pressed="${isFlagged(p)}">${isFlagged(p)?'\u2691 Marked for review':'\u2690 Review again later'}</button></div>${ctx&&ctx.hideTitle?'':`<h2>${p.t}</h2>`}`;
   h+=`<div class="note-area" id="na-${p.id}" ${getNote(p)?'':'hidden'}><label for="nt-${p.id}">My notes: what is tripping me up</label><textarea id="nt-${p.id}" data-note rows="3" placeholder="e.g. I keep forgetting that a decrease in a liability uses cash">${esc(getNote(p))}</textarea><div class="note-saved" aria-live="polite"></div></div>`;
   const used = usedFields(p);
   h+=`<div class="given">${injectFields(p.g,p,0)}</div><div class="parts">`;
@@ -2527,8 +2527,8 @@ function render(){
     const n=st.mixOrder.length;
     nav=`<p class="count" style="margin:0 0 10px">Problem ${st.mixPos+1} of ${n}</p>`;
     foot=`<div class="foot"><button class="btn2" id="prev" ${st.mixPos>0?'':'disabled'}>Previous problem</button><button class="btn" id="next">${st.mixPos<n-1?'Next problem':'Shuffle a new set'}</button></div>`;
-    sheet.setAttribute('style', wvar(p.w));
-    sheet.innerHTML = nav + problemHTML(p) + foot;
+    sheet.setAttribute('style', '--wc:var(--muted);--wcs:var(--rule2)');
+    sheet.innerHTML = nav + problemHTML(p, {hideTitle:true}) + foot;
     $('#prev').onclick=()=>{ st.mixPos--; render(); window.scrollTo({top:0}); };
     $('#next').onclick=()=>{ if(st.mixPos<n-1) st.mixPos++; else shuffle(); render(); window.scrollTo({top:0}); };
   }
